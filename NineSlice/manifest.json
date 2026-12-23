@@ -1,0 +1,2081 @@
+[
+ {
+  "name": "blue_01",
+  "color": "blue",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Minigame.Common.btAbsten",
+   "UIWindow.img/Minigame.Common.btDraw",
+   "UIWindow.img/Minigame.Common.btRefund"
+  ]
+ },
+ {
+  "name": "blue_02",
+  "color": "blue",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtReceive",
+   "UIWindow.img/Maker.BtStart"
+  ]
+ },
+ {
+  "name": "blue_03",
+  "color": "blue",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/SlideMenu.0.BtMove",
+   "UIWindow.img/SlideMenu.1.BtMove"
+  ]
+ },
+ {
+  "name": "blue_04",
+  "color": "blue",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 4,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UtilDlgEx.BtNext",
+   "UIWindow.img/UtilDlgEx.BtPrev"
+  ]
+ },
+ {
+  "name": "blue_05",
+  "color": "blue",
+  "size": [
+   17,
+   18
+  ],
+  "center": {
+   "x": 6,
+   "y": 5,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/counsel.BtDelete",
+   "UIWindow.img/counsel.BtModify"
+  ]
+ },
+ {
+  "name": "blue_06",
+  "color": "blue",
+  "size": [
+   15,
+   24
+  ],
+  "center": {
+   "x": 4,
+   "y": 7,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtYes"
+  ]
+ },
+ {
+  "name": "blue_07",
+  "color": "blue",
+  "size": [
+   20,
+   28
+  ],
+  "center": {
+   "x": 8,
+   "y": 8,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/CharacterClone.BtNext"
+  ]
+ },
+ {
+  "name": "blue_08",
+  "color": "blue",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Family.BtSpecial"
+  ]
+ },
+ {
+  "name": "blue_09",
+  "color": "blue",
+  "size": [
+   11,
+   26
+  ],
+  "center": {
+   "x": 3,
+   "y": 4,
+   "width": 4,
+   "height": 18
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Minigame.Common.btIndiv"
+  ]
+ },
+ {
+  "name": "blue_10",
+  "color": "blue",
+  "size": [
+   12,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 5,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/PartySearch.BtCancel"
+  ]
+ },
+ {
+  "name": "blue_11",
+  "color": "blue",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 4,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/PartySearch.BtPause"
+  ]
+ },
+ {
+  "name": "blue_12",
+  "color": "blue",
+  "size": [
+   19,
+   18
+  ],
+  "center": {
+   "x": 6,
+   "y": 5,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/PartySearch.BtReg"
+  ]
+ },
+ {
+  "name": "blue_13",
+  "color": "blue",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Quest.BtDetail"
+  ]
+ },
+ {
+  "name": "cyan_01",
+  "color": "cyan",
+  "size": [
+   9,
+   25
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 19
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ShortCut.BtComm",
+   "UIWindow.img/ShortCut.BtEquip",
+   "UIWindow.img/ShortCut.BtGuild",
+   "UIWindow.img/ShortCut.BtItem",
+   "UIWindow.img/ShortCut.BtMessenger",
+   "UIWindow.img/ShortCut.BtMobbook",
+   "UIWindow.img/ShortCut.BtParty",
+   "UIWindow.img/ShortCut.BtQuest",
+   "UIWindow.img/ShortCut.BtRanking",
+   "UIWindow.img/ShortCut.BtSkill",
+   "UIWindow.img/ShortCut.BtStat"
+  ]
+ },
+ {
+  "name": "cyan_02",
+  "color": "cyan",
+  "size": [
+   8,
+   14
+  ],
+  "center": {
+   "x": 2,
+   "y": 2,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ContextMenu.BtAlertGM",
+   "UIWindow.img/ContextMenu.BtBlock",
+   "UIWindow.img/ContextMenu.BtGuild",
+   "UIWindow.img/ContextMenu.BtInfo",
+   "UIWindow.img/ContextMenu.BtParty",
+   "UIWindow.img/ContextMenu.BtSave",
+   "UIWindow.img/ContextMenu.BtWhisper"
+  ]
+ },
+ {
+  "name": "cyan_03",
+  "color": "cyan",
+  "size": [
+   10,
+   25
+  ],
+  "center": {
+   "x": 2,
+   "y": 4,
+   "width": 4,
+   "height": 17
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/GameMenu.BtGameOpt",
+   "UIWindow.img/GameMenu.BtSkin",
+   "UIWindow.img/GameMenu.BtSysOpt"
+  ]
+ },
+ {
+  "name": "cyan_04",
+  "color": "cyan",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/AdminClaim.BtCClaim",
+   "UIWindow.img/AdminClaim.BtPClaim"
+  ]
+ },
+ {
+  "name": "cyan_05",
+  "color": "cyan",
+  "size": [
+   8,
+   14
+  ],
+  "center": {
+   "x": 2,
+   "y": 2,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ContextMenu.BtClaim",
+   "UIWindow.img/MemberShop.BtTested"
+  ]
+ },
+ {
+  "name": "cyan_06",
+  "color": "cyan",
+  "size": [
+   17,
+   14
+  ],
+  "center": {
+   "x": 9,
+   "y": 4,
+   "width": 4,
+   "height": 6
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ContextMenu.BtFamily",
+   "UIWindow.img/ContextMenu.BtTrade"
+  ]
+ },
+ {
+  "name": "cyan_07",
+  "color": "cyan",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ExceptionItemSearch.BtSave",
+   "UIWindow.img/UserInfo.BtExceptionShow"
+  ]
+ },
+ {
+  "name": "cyan_08",
+  "color": "cyan",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ItemMove.BtCancel",
+   "UIWindow.img/ItemMove.BtMove"
+  ]
+ },
+ {
+  "name": "cyan_09",
+  "color": "cyan",
+  "size": [
+   15,
+   17
+  ],
+  "center": {
+   "x": 7,
+   "y": 5,
+   "width": 4,
+   "height": 7
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/itemSearch.BtGo",
+   "UIWindow.img/itemSearch.BtOK"
+  ]
+ },
+ {
+  "name": "cyan_10",
+  "color": "cyan",
+  "size": [
+   8,
+   14
+  ],
+  "center": {
+   "x": 2,
+   "y": 2,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ContextMenu.BtCashTrade"
+  ]
+ },
+ {
+  "name": "cyan_11",
+  "color": "cyan",
+  "size": [
+   15,
+   25
+  ],
+  "center": {
+   "x": 9,
+   "y": 7,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/GameMenu.BtQuit"
+  ]
+ },
+ {
+  "name": "cyan_12",
+  "color": "cyan",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/PersonalShop.BtBlackList"
+  ]
+ },
+ {
+  "name": "cyan_13",
+  "color": "cyan",
+  "size": [
+   9,
+   18
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Trunk.BtSort"
+  ]
+ },
+ {
+  "name": "cyan_14",
+  "color": "cyan",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/counsel.BtWrite"
+  ]
+ },
+ {
+  "name": "gray_01",
+  "color": "gray",
+  "size": [
+   6,
+   18
+  ],
+  "center": {
+   "x": 1,
+   "y": 1,
+   "width": 4,
+   "height": 16
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/RemoteGachapon.Bt0",
+   "UIWindow.img/RemoteGachapon.Bt1",
+   "UIWindow.img/RemoteGachapon.Bt4",
+   "UIWindow.img/RemoteGachapon.Bt6",
+   "UIWindow.img/RemoteGachapon.Bt7",
+   "UIWindow.img/RemoteGachapon.Bt9"
+  ]
+ },
+ {
+  "name": "gray_02",
+  "color": "gray",
+  "size": [
+   15,
+   19
+  ],
+  "center": {
+   "x": 6,
+   "y": 5,
+   "width": 4,
+   "height": 9
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Guild.MakeMark.BtLeft",
+   "UIWindow.img/UserList.Guild.MakeMark.BtRight"
+  ]
+ },
+ {
+  "name": "gray_03",
+  "color": "gray",
+  "size": [
+   13,
+   24
+  ],
+  "center": {
+   "x": 4,
+   "y": 5,
+   "width": 4,
+   "height": 14
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Book.BtPrev"
+  ]
+ },
+ {
+  "name": "lime_01",
+  "color": "lime",
+  "size": [
+   14,
+   16
+  ],
+  "center": {
+   "x": 5,
+   "y": 4,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Synthesizing.BtCancel",
+   "UIWindow.img/Synthesizing.BtOk"
+  ]
+ },
+ {
+  "name": "orange_01",
+  "color": "orange",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtCancel2",
+   "Basic.img/BtOK2",
+   "UIWindow.img/AvatarMegaphone.BtCancel",
+   "UIWindow.img/AvatarMegaphone.BtOk",
+   "UIWindow.img/Channel.BtCancel",
+   "UIWindow.img/MapleTV.BtCancel",
+   "UIWindow.img/MapleTV.BtOk",
+   "UIWindow.img/NewYearsCard.BtCancel",
+   "UIWindow.img/NewYearsCard.BtOk",
+   "UIWindow.img/PersonalShop.BtBuy",
+   "UIWindow.img/PersonalShop.BtExit",
+   "UIWindow.img/Transform.BtCancel",
+   "UIWindow.img/Transform.BtOk"
+  ]
+ },
+ {
+  "name": "orange_02",
+  "color": "orange",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtDecide",
+   "UIWindow.img/Memo.BtDelete",
+   "UIWindow.img/Memo.BtSave",
+   "UIWindow.img/UserInfo.BtBookHide"
+  ]
+ },
+ {
+  "name": "orange_03",
+  "color": "orange",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 4,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtNo2",
+   "UIWindow.img/UtilDlgEx.BtNo",
+   "UIWindow.img/UtilDlgEx.BtOK",
+   "UIWindow.img/Wedding.wishList.input.BtOK"
+  ]
+ },
+ {
+  "name": "orange_04",
+  "color": "orange",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ExceptionItemSearch.BtSearch",
+   "UIWindow.img/NewYearsCard.BtSearch",
+   "UIWindow.img/VegaSpell.BtStart",
+   "UIWindow.img/itemSearch.BtSearch2"
+  ]
+ },
+ {
+  "name": "orange_05",
+  "color": "orange",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Friend.BtWhere",
+   "UIWindow.img/UserList.Guild.GuildInfo.BtChange",
+   "UIWindow.img/UserList.GuildUnion.BtChange",
+   "UIWindow.img/UserList.Party.BtHP"
+  ]
+ },
+ {
+  "name": "orange_06",
+  "color": "orange",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtSend",
+   "UIWindow.img/Family.BtOK",
+   "UIWindow.img/Incubator.BtOk"
+  ]
+ },
+ {
+  "name": "orange_07",
+  "color": "orange",
+  "size": [
+   9,
+   28
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 22
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/CancelRequests.AskContinueCancel.BtNo",
+   "UIWindow.img/CancelRequests.CancelCharacterTransfer.BtNo",
+   "UIWindow.img/CancelRequests.CancelNameChange.BtNo"
+  ]
+ },
+ {
+  "name": "orange_08",
+  "color": "orange",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/MateMessage.BtSend",
+   "UIWindow.img/Trunk.BtGet",
+   "UIWindow.img/Trunk.BtPut"
+  ]
+ },
+ {
+  "name": "orange_09",
+  "color": "orange",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/SpeedQuiz.BtNext",
+   "UIWindow.img/SpeedQuiz.BtOK",
+   "UIWindow.img/counsel.BtSave"
+  ]
+ },
+ {
+  "name": "orange_10",
+  "color": "orange",
+  "size": [
+   15,
+   18
+  ],
+  "center": {
+   "x": 7,
+   "y": 5,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtYes2",
+   "UIWindow.img/UtilDlgEx.BtYes"
+  ]
+ },
+ {
+  "name": "orange_11",
+  "color": "orange",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Quest.BtOK",
+   "UIWindow.img/UtilDlgEx.BtQYes"
+  ]
+ },
+ {
+  "name": "orange_12",
+  "color": "orange",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Shop.BtBuy",
+   "UIWindow.img/Shop.BtSell"
+  ]
+ },
+ {
+  "name": "orange_13",
+  "color": "orange",
+  "size": [
+   10,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 4,
+   "width": 4,
+   "height": 9
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Guild.GuildEdit.BtModf",
+   "UIWindow.img/UserList.Guild.GuildGrade.BtModf"
+  ]
+ },
+ {
+  "name": "orange_14",
+  "color": "orange",
+  "size": [
+   10,
+   17
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Guild.GuildRank.BtOK",
+   "UIWindow.img/UserList.Guild.MakeMark.BtAgree"
+  ]
+ },
+ {
+  "name": "orange_15",
+  "color": "orange",
+  "size": [
+   8,
+   28
+  ],
+  "center": {
+   "x": 2,
+   "y": 2,
+   "width": 4,
+   "height": 24
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/CancelRequests.AskContinueCancel.BtYes"
+  ]
+ },
+ {
+  "name": "orange_16",
+  "color": "orange",
+  "size": [
+   16,
+   18
+  ],
+  "center": {
+   "x": 6,
+   "y": 5,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/CashTradingRoom.BtTrade"
+  ]
+ },
+ {
+  "name": "orange_17",
+  "color": "orange",
+  "size": [
+   19,
+   16
+  ],
+  "center": {
+   "x": 5,
+   "y": 4,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Expedition.BtList"
+  ]
+ },
+ {
+  "name": "orange_18",
+  "color": "orange",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/ItemProtector.BtOk"
+  ]
+ },
+ {
+  "name": "orange_19",
+  "color": "orange",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Minigame.Common.btExit"
+  ]
+ },
+ {
+  "name": "orange_20",
+  "color": "orange",
+  "size": [
+   10,
+   26
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 20
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Minigame.Common.btTeamA"
+  ]
+ },
+ {
+  "name": "orange_21",
+  "color": "orange",
+  "size": [
+   10,
+   19
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 13
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/TradingRoom.BtTrade"
+  ]
+ },
+ {
+  "name": "orange_22",
+  "color": "orange",
+  "size": [
+   8,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 2,
+   "width": 4,
+   "height": 13
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserInfo.BtBookShow"
+  ]
+ },
+ {
+  "name": "orange_23",
+  "color": "orange",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserInfo.BtMeso"
+  ]
+ },
+ {
+  "name": "orange_24",
+  "color": "orange",
+  "size": [
+   8,
+   13
+  ],
+  "center": {
+   "x": 2,
+   "y": 2,
+   "width": 4,
+   "height": 9
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserInfo.BtPresent"
+  ]
+ },
+ {
+  "name": "orange_25",
+  "color": "orange",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Friend.BtMate"
+  ]
+ },
+ {
+  "name": "orange_26",
+  "color": "orange",
+  "size": [
+   14,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 5,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Party.BtChangeBoss"
+  ]
+ },
+ {
+  "name": "orange_27",
+  "color": "orange",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Party.BtSearch"
+  ]
+ },
+ {
+  "name": "orange_28",
+  "color": "orange",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/createCygnus.BtOK"
+  ]
+ },
+ {
+  "name": "orange_29",
+  "color": "orange",
+  "size": [
+   13,
+   17
+  ],
+  "center": {
+   "x": 5,
+   "y": 5,
+   "width": 4,
+   "height": 7
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/itemSearch.BtCancel"
+  ]
+ },
+ {
+  "name": "pink_01",
+  "color": "pink",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Friend.BtChat",
+   "UIWindow.img/UserList.Party.BtChat",
+   "UIWindow.img/UserList.Party.BtWhisper"
+  ]
+ },
+ {
+  "name": "pink_02",
+  "color": "pink",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtDel",
+   "UIWindow.img/Maker.BtCancel"
+  ]
+ },
+ {
+  "name": "pink_03",
+  "color": "pink",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Guild.GuildEdit.BtSave",
+   "UIWindow.img/UserList.Guild.GuildGrade.BtSave"
+  ]
+ },
+ {
+  "name": "pink_04",
+  "color": "pink",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/itemSearch.BtBack",
+   "UIWindow.img/itemSearch.BtLink"
+  ]
+ },
+ {
+  "name": "pink_05",
+  "color": "pink",
+  "size": [
+   10,
+   16
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/CashGachapon.BtOpen"
+  ]
+ },
+ {
+  "name": "pink_06",
+  "color": "pink",
+  "size": [
+   10,
+   26
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 20
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Minigame.Common.btTeamB"
+  ]
+ },
+ {
+  "name": "pink_07",
+  "color": "pink",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.BlackList.BtDelete"
+  ]
+ },
+ {
+  "name": "red_01",
+  "color": "red",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Quest.BtGiveup",
+   "UIWindow.img/UtilDlgEx.BtQGiveup"
+  ]
+ },
+ {
+  "name": "red_02",
+  "color": "red",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Quest.BtNo",
+   "UIWindow.img/UtilDlgEx.BtQNo"
+  ]
+ },
+ {
+  "name": "red_03",
+  "color": "red",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserInfo.BtItem",
+   "UIWindow.img/UserInfo.BtWish"
+  ]
+ },
+ {
+  "name": "red_04",
+  "color": "red",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "Basic.img/BtMacro"
+  ]
+ },
+ {
+  "name": "red_05",
+  "color": "red",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/CashTradingRoom.BtCancel"
+  ]
+ },
+ {
+  "name": "red_06",
+  "color": "red",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Teleport.BtMove"
+  ]
+ },
+ {
+  "name": "yellow_01",
+  "color": "yellow",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Memo.BtOpen",
+   "UIWindow.img/UserInfo.BtParty",
+   "UIWindow.img/UserInfo.BtSearch",
+   "UIWindow.img/UserInfo.BtTrade",
+   "UIWindow.img/UserList.BlackList.BtAdd",
+   "UIWindow.img/UserList.Party.BtCreate",
+   "UIWindow.img/UserList.Party.BtInvite",
+   "UIWindow.img/UserList.Party.BtKick",
+   "UIWindow.img/UserList.Party.BtWithdraw"
+  ]
+ },
+ {
+  "name": "yellow_02",
+  "color": "yellow",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/EntrustedShop.BtArrange2",
+   "UIWindow.img/EntrustedShop.BtArrange_3",
+   "UIWindow.img/StoreBank.BtExit",
+   "UIWindow.img/Trunk.BtExit",
+   "UIWindow.img/Wedding.wishList.give.BtExit",
+   "UIWindow.img/Wedding.wishList.receive.BtExit"
+  ]
+ },
+ {
+  "name": "yellow_03",
+  "color": "yellow",
+  "size": [
+   11,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 4,
+   "width": 4,
+   "height": 10
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Incubator.BtCancel",
+   "UIWindow.img/MemberShop.BtCancel"
+  ]
+ },
+ {
+  "name": "yellow_04",
+  "color": "yellow",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/PersonalShop.BtInfo",
+   "UIWindow.img/UtilDlgEx.BtClose"
+  ]
+ },
+ {
+  "name": "yellow_05",
+  "color": "yellow",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/SpeedQuiz.BtGiveup",
+   "UIWindow.img/classMatch.BtOK"
+  ]
+ },
+ {
+  "name": "yellow_06",
+  "color": "yellow",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Stat.BtAuto1",
+   "UIWindow.img/Stat.BtAuto2"
+  ]
+ },
+ {
+  "name": "yellow_07",
+  "color": "yellow",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/Teleport.BtDelete",
+   "UIWindow.img/Teleport.BtRegister"
+  ]
+ },
+ {
+  "name": "yellow_08",
+  "color": "yellow",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UserList.Friend.BtAdd",
+   "UIWindow.img/UserList.Friend.BtDelete"
+  ]
+ },
+ {
+  "name": "yellow_09",
+  "color": "yellow",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/CashTradingRoom.BtReset"
+  ]
+ },
+ {
+  "name": "yellow_10",
+  "color": "yellow",
+  "size": [
+   10,
+   18
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 12
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/KeyConfig.BtQuickSlot"
+  ]
+ },
+ {
+  "name": "yellow_11",
+  "color": "yellow",
+  "size": [
+   10,
+   19
+  ],
+  "center": {
+   "x": 3,
+   "y": 3,
+   "width": 4,
+   "height": 13
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/TradingRoom.BtReset"
+  ]
+ },
+ {
+  "name": "yellow_12",
+  "color": "yellow",
+  "size": [
+   15,
+   18
+  ],
+  "center": {
+   "x": 6,
+   "y": 5,
+   "width": 4,
+   "height": 8
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/UtilDlgEx_Avatar.BtExit"
+  ]
+ },
+ {
+  "name": "yellow_13",
+  "color": "yellow",
+  "size": [
+   9,
+   17
+  ],
+  "center": {
+   "x": 2,
+   "y": 3,
+   "width": 4,
+   "height": 11
+  },
+  "states": [
+   "normal",
+   "mouseOver",
+   "pressed",
+   "disabled"
+  ],
+  "source": [
+   "UIWindow.img/VegaSpell.BtOK"
+  ]
+ }
+]

@@ -1,0 +1,6711 @@
+{
+ "frames": [
+  {
+   "id": "std",
+   "label": "Standard window: blank title bar, white body, thin footer",
+   "source": "Edited/BG.png",
+   "size": [
+    312,
+    389
+   ],
+   "cols": [
+    [
+     0,
+     6,
+     "fixed"
+    ],
+    [
+     6,
+     300,
+     "stretch"
+    ],
+    [
+     306,
+     6,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     28,
+     "fixed"
+    ],
+    [
+     28,
+     347,
+     "stretch"
+    ],
+    [
+     375,
+     14,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    13,
+    43
+   ],
+   "content_box": [
+    6,
+    28,
+    300,
+    347
+   ],
+   "notes": "Recommended default. Body columns/rows are pixel-identical, so stretch = tile. Blank title bar. Differs from GMBoard/MapleEvent only by the erased title text.",
+   "members": [
+    "UIWindow.img/GMBoard.backgrnd.png",
+    "UIWindow.img/MapleEvent.backgrnd.png"
+   ]
+  },
+  {
+   "id": "panel_footer",
+   "label": "Plain panel (no title bar) with thick blue footer",
+   "source": "UIWindow.img/UserList.Guild.backgrnd.png",
+   "size": [
+    233,
+    304
+   ],
+   "cols": [
+    [
+     0,
+     6,
+     "fixed"
+    ],
+    [
+     6,
+     221,
+     "tile"
+    ],
+    [
+     227,
+     6,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     8,
+     "fixed"
+    ],
+    [
+     8,
+     230,
+     "tile"
+    ],
+    [
+     238,
+     66,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    13,
+    75
+   ],
+   "content_box": [
+    6,
+    6,
+    221,
+    248
+   ],
+   "notes": "Dithered fill: tile, never stretch. Footer 45px holds buttons.",
+   "members": [
+    "UIWindow.img/UserList.GuildUnion.backgrnd.png (identical)"
+   ]
+  },
+  {
+   "id": "header_strip_footer",
+   "label": "Titled window with blue header strip and thick footer",
+   "source": "UIWindow.img/counsel.backgrnd.png",
+   "size": [
+    312,
+    389
+   ],
+   "cols": [
+    [
+     0,
+     80,
+     "fixed"
+    ],
+    [
+     80,
+     224,
+     "tile"
+    ],
+    [
+     304,
+     8,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     50,
+     "fixed"
+    ],
+    [
+     50,
+     281,
+     "tile"
+    ],
+    [
+     331,
+     58,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    89,
+    109
+   ],
+   "content_box": [
+    6,
+    50,
+    300,
+    284
+   ],
+   "notes": "'COUNSEL' is baked in the left 80px of the title bar; editor must paint it out or accept it.",
+   "members": [
+    "UIWindow.img/classMatch.backgrnd.png",
+    "UIWindow.img/UserList.backgrnd.png (red divider under header)",
+    "UIWindow.img/UserList.Guild.GuildBoard.backgrnd.png"
+   ]
+  },
+  {
+   "id": "redline_header",
+   "label": "Titled window with header strip, red divider, thin footer",
+   "source": "UIWindow.img/Ranking.backgrnd.png",
+   "size": [
+    295,
+    335
+   ],
+   "cols": [
+    [
+     0,
+     80,
+     "fixed"
+    ],
+    [
+     80,
+     188,
+     "tile"
+    ],
+    [
+     268,
+     27,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     50,
+     "fixed"
+    ],
+    [
+     50,
+     271,
+     "tile"
+    ],
+    [
+     321,
+     14,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    108,
+    65
+   ],
+   "content_box": [
+    6,
+    50,
+    283,
+    272
+   ],
+   "notes": "'MY RANKING' baked in left 80px of title. Header strip and red divider live in the fixed top 50px; only the white body grows vertically.",
+   "members": [
+    "UIWindow.img/PartySearch.backgrnd.png",
+    "UIWindow.img/Quest.backgrnd.png",
+    "UIWindow.img/Title.backgrnd.png",
+    "UIWindow.img/Skill.backgrnd.png (baked content)"
+   ]
+  },
+  {
+   "id": "notice_blue",
+   "label": "Blue dialog (t/c/s strips)",
+   "source": null,
+   "size": [
+    266,
+    176
+   ],
+   "cols": [
+    [
+     0,
+     24,
+     "fixed"
+    ],
+    [
+     24,
+     218,
+     "tile"
+    ],
+    [
+     242,
+     24,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     21,
+     "fixed"
+    ],
+    [
+     21,
+     100,
+     "tile"
+    ],
+    [
+     121,
+     55,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    49,
+    77
+   ],
+   "content_box": [
+    14,
+    12,
+    238,
+    108
+   ],
+   "notes": "c rows/cols identical, so any height/width is seamless. Footer (in s) is for OK/Yes/No. Screws stay in the fixed 24px ends.",
+   "compose": {
+    "type": "vstack",
+    "items": [
+     [
+      "Basic.img/Notice3.t.png",
+      1,
+      0
+     ],
+     [
+      "Basic.img/Notice3.c.png",
+      5,
+      0
+     ],
+     [
+      "Basic.img/Notice3.s.png",
+      1,
+      0
+     ]
+    ]
+   },
+   "members": [
+    "Basic.img/YesNo3.t/c/s (pixel-identical t,s)",
+    "Basic.img/Notice5.t + s_* (286 wide; s_ variants have baked checkbox text)",
+    "UIWindow.img/Notice.0-4, CancelRequests.*, Megaphone, Coupon (baked content)"
+   ]
+  },
+  {
+   "id": "notice_blue_input",
+   "label": "Blue dialog with baked input field (t/c/s)",
+   "source": null,
+   "size": [
+    266,
+    199
+   ],
+   "cols": [
+    [
+     0,
+     24,
+     "fixed"
+    ],
+    [
+     24,
+     218,
+     "tile"
+    ],
+    [
+     242,
+     24,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     21,
+     "fixed"
+    ],
+    [
+     21,
+     100,
+     "tile"
+    ],
+    [
+     121,
+     78,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    49,
+    100
+   ],
+   "content_box": [
+    14,
+    12,
+    238,
+    108
+   ],
+   "notes": "Notice4 s contains a white input box; it widens cleanly with the frame.",
+   "compose": {
+    "type": "vstack",
+    "items": [
+     [
+      "Basic.img/Notice4.t.png",
+      1,
+      0
+     ],
+     [
+      "Basic.img/Notice4.c.png",
+      5,
+      0
+     ],
+     [
+      "Basic.img/Notice4.s.png",
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "notice_metal",
+   "label": "Brushed-metal dialog, one button recess",
+   "source": null,
+   "size": [
+    258,
+    187
+   ],
+   "cols": [
+    [
+     0,
+     24,
+     "fixed"
+    ],
+    [
+     24,
+     56,
+     "tile"
+    ],
+    [
+     80,
+     98,
+     "fixed"
+    ],
+    [
+     178,
+     56,
+     "tile"
+    ],
+    [
+     234,
+     24,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     40,
+     "fixed"
+    ],
+    [
+     40,
+     100,
+     "tile"
+    ],
+    [
+     140,
+     47,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    148,
+    88
+   ],
+   "content_box": [
+    14,
+    40,
+    230,
+    100
+   ],
+   "notes": "Noise texture: tile, never stretch. Two equal tile columns keep the baked button recess (x 88..168) centred.",
+   "compose": {
+    "type": "vstack",
+    "items": [
+     [
+      "Basic.img/Notice2.t.png",
+      1,
+      0
+     ],
+     [
+      "Basic.img/Notice2.c.png",
+      5,
+      0
+     ],
+     [
+      "Basic.img/Notice2.s.png",
+      1,
+      0
+     ]
+    ]
+   },
+   "members": [
+    "Basic.img/Notice.backgrnd (baked 264x132)"
+   ]
+  },
+  {
+   "id": "yesno_metal",
+   "label": "Brushed-metal dialog, two button recesses",
+   "source": null,
+   "size": [
+    258,
+    187
+   ],
+   "cols": [
+    [
+     0,
+     24,
+     "fixed"
+    ],
+    [
+     24,
+     18,
+     "tile"
+    ],
+    [
+     42,
+     174,
+     "fixed"
+    ],
+    [
+     216,
+     18,
+     "tile"
+    ],
+    [
+     234,
+     24,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     40,
+     "fixed"
+    ],
+    [
+     40,
+     100,
+     "tile"
+    ],
+    [
+     140,
+     47,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    224,
+    88
+   ],
+   "content_box": [
+    14,
+    40,
+    230,
+    100
+   ],
+   "notes": "Noise texture: tile. Recesses (x 48..211) stay centred.",
+   "compose": {
+    "type": "vstack",
+    "items": [
+     [
+      "Basic.img/YesNo2.t.png",
+      1,
+      0
+     ],
+     [
+      "Basic.img/YesNo2.c.png",
+      5,
+      0
+     ],
+     [
+      "Basic.img/YesNo2.s.png",
+      1,
+      0
+     ]
+    ]
+   },
+   "members": [
+    "Basic.img/YesNo.backgrnd"
+   ]
+  },
+  {
+   "id": "npc_dialog",
+   "label": "NPC dialog (UtilDlgEx): portrait pane + text pane",
+   "source": null,
+   "size": [
+    529,
+    246
+   ],
+   "cols": [
+    [
+     0,
+     160,
+     "fixed"
+    ],
+    [
+     160,
+     330,
+     "tile"
+    ],
+    [
+     490,
+     39,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     28,
+     "fixed"
+    ],
+    [
+     28,
+     160,
+     "tile"
+    ],
+    [
+     188,
+     58,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    200,
+    87
+   ],
+   "content_box": [
+    165,
+    22,
+    335,
+    160
+   ],
+   "notes": "Left 160px is the NPC portrait pane (fixed). UtilDlgEx.it/ic/is are the variant with the pane on the right. Dithered: tile.",
+   "compose": {
+    "type": "vstack",
+    "items": [
+     [
+      "UIWindow.img/UtilDlgEx.t.png",
+      1,
+      0
+     ],
+     [
+      "UIWindow.img/UtilDlgEx.c.png",
+      8,
+      0
+     ],
+     [
+      "UIWindow.img/UtilDlgEx.s.png",
+      1,
+      0
+     ]
+    ]
+   },
+   "members": [
+    "UIWindow.img/UtilDlgEx.it/ic/is",
+    "UtilDlgEx_Avatar/_Pet (baked)"
+   ]
+  },
+  {
+   "id": "channel",
+   "label": "Tall header + white list body + thick footer (t/c/s)",
+   "source": null,
+   "size": [
+    436,
+    303
+   ],
+   "cols": [
+    [
+     0,
+     100,
+     "fixed"
+    ],
+    [
+     100,
+     320,
+     "tile"
+    ],
+    [
+     420,
+     16,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     67,
+     "fixed"
+    ],
+    [
+     67,
+     200,
+     "tile"
+    ],
+    [
+     267,
+     36,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    117,
+    104
+   ],
+   "content_box": [
+    8,
+    67,
+    420,
+    200
+   ],
+   "notes": "'CHANGE CHANNEL' baked in t's left part; blue 26px header bar at y~24..50 is in t.",
+   "compose": {
+    "type": "vstack",
+    "items": [
+     [
+      "UIWindow.img/Channel.t.png",
+      1,
+      0
+     ],
+     [
+      "UIWindow.img/Channel.c.png",
+      20,
+      0
+     ],
+     [
+      "UIWindow.img/Channel.s.png",
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "context_menu",
+   "label": "Context menu (black, blue cap)",
+   "source": null,
+   "size": [
+    100,
+    120
+   ],
+   "cols": [
+    [
+     0,
+     10,
+     "fixed"
+    ],
+    [
+     10,
+     80,
+     "tile"
+    ],
+    [
+     90,
+     10,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     23,
+     "fixed"
+    ],
+    [
+     23,
+     90,
+     "tile"
+    ],
+    [
+     113,
+     7,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    21,
+    31
+   ],
+   "content_box": [
+    8,
+    23,
+    87,
+    90
+   ],
+   "notes": "c and s are offset +3px relative to t (t has a left pointer). Menu items are 85x14 buttons.",
+   "compose": {
+    "type": "vstack",
+    "items": [
+     [
+      "UIWindow.img/ContextMenu.t.png",
+      1,
+      0
+     ],
+     [
+      "UIWindow.img/ContextMenu.c.png",
+      6,
+      3
+     ],
+     [
+      "UIWindow.img/ContextMenu.s.png",
+      1,
+      3
+     ]
+    ]
+   },
+   "members": [
+    "MonsterBook.ContextMenu.t/c/s"
+   ]
+  },
+  {
+   "id": "mate_window",
+   "label": "Small titled window with footer (true 3x3 parts)",
+   "source": null,
+   "size": [
+    215,
+    170
+   ],
+   "cols": [
+    [
+     0,
+     8,
+     "fixed"
+    ],
+    [
+     8,
+     200,
+     "tile"
+    ],
+    [
+     208,
+     7,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     35,
+     "fixed"
+    ],
+    [
+     35,
+     100,
+     "tile"
+    ],
+    [
+     135,
+     35,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    16,
+    71
+   ],
+   "content_box": [
+    8,
+    35,
+    200,
+    100
+   ],
+   "notes": "Ships as 9 separate pieces. Blank title bar. Footer 35px.",
+   "compose": {
+    "type": "grid",
+    "files": [
+     [
+      "UIWindow.img/MateMessage.top.left.png",
+      "UIWindow.img/MateMessage.top.center.png",
+      "UIWindow.img/MateMessage.top.right.png"
+     ],
+     [
+      "UIWindow.img/MateMessage.center.left.png",
+      "UIWindow.img/MateMessage.center.center.png",
+      "UIWindow.img/MateMessage.center.right.png"
+     ],
+     [
+      "UIWindow.img/MateMessage.bottom.left.png",
+      "UIWindow.img/MateMessage.bottom.center.png",
+      "UIWindow.img/MateMessage.bottom.right.png"
+     ]
+    ],
+    "center_size": [
+     200,
+     100
+    ]
+   }
+  },
+  {
+   "id": "minimap_maxmap",
+   "label": "Minimap frame, tall header, translucent body",
+   "source": null,
+   "size": [
+    162,
+    187
+   ],
+   "cols": [
+    [
+     0,
+     6,
+     "fixed"
+    ],
+    [
+     6,
+     150,
+     "tile"
+    ],
+    [
+     156,
+     6,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     72,
+     "fixed"
+    ],
+    [
+     72,
+     100,
+     "tile"
+    ],
+    [
+     172,
+     15,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    13,
+    88
+   ],
+   "content_box": [
+    6,
+    72,
+    150,
+    100
+   ],
+   "notes": "True 3x3 parts. Centre is white at alpha 0x77 (see-through).",
+   "compose": {
+    "type": "grid",
+    "files": [
+     [
+      "UIWindow.img/MiniMap.MaxMap.nw.png",
+      "UIWindow.img/MiniMap.MaxMap.n.png",
+      "UIWindow.img/MiniMap.MaxMap.ne.png"
+     ],
+     [
+      "UIWindow.img/MiniMap.MaxMap.w.png",
+      "UIWindow.img/MiniMap.MaxMap.c.png",
+      "UIWindow.img/MiniMap.MaxMap.e.png"
+     ],
+     [
+      "UIWindow.img/MiniMap.MaxMap.sw.png",
+      "UIWindow.img/MiniMap.MaxMap.s.png",
+      "UIWindow.img/MiniMap.MaxMap.se.png"
+     ]
+    ],
+    "center_size": [
+     150,
+     100
+    ]
+   }
+  },
+  {
+   "id": "minimap_minmap",
+   "label": "Minimap frame, title only, translucent body",
+   "source": null,
+   "size": [
+    162,
+    143
+   ],
+   "cols": [
+    [
+     0,
+     6,
+     "fixed"
+    ],
+    [
+     6,
+     150,
+     "tile"
+    ],
+    [
+     156,
+     6,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     29,
+     "fixed"
+    ],
+    [
+     29,
+     100,
+     "tile"
+    ],
+    [
+     129,
+     14,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    13,
+    44
+   ],
+   "content_box": [
+    6,
+    29,
+    150,
+    100
+   ],
+   "notes": "True 3x3 parts. Centre is white at alpha 0x77 (see-through).",
+   "compose": {
+    "type": "grid",
+    "files": [
+     [
+      "UIWindow.img/MiniMap.MinMap.nw.png",
+      "UIWindow.img/MiniMap.MinMap.n.png",
+      "UIWindow.img/MiniMap.MinMap.ne.png"
+     ],
+     [
+      "UIWindow.img/MiniMap.MinMap.w.png",
+      "UIWindow.img/MiniMap.MinMap.c.png",
+      "UIWindow.img/MiniMap.MinMap.e.png"
+     ],
+     [
+      "UIWindow.img/MiniMap.MinMap.sw.png",
+      "UIWindow.img/MiniMap.MinMap.s.png",
+      "UIWindow.img/MiniMap.MinMap.se.png"
+     ]
+    ],
+    "center_size": [
+     150,
+     100
+    ]
+   }
+  },
+  {
+   "id": "event_translucent",
+   "label": "Translucent lavender panel (3x3 parts)",
+   "source": null,
+   "size": [
+    162,
+    151
+   ],
+   "cols": [
+    [
+     0,
+     6,
+     "fixed"
+    ],
+    [
+     6,
+     150,
+     "tile"
+    ],
+    [
+     156,
+     6,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     25,
+     "fixed"
+    ],
+    [
+     25,
+     120,
+     "tile"
+    ],
+    [
+     145,
+     6,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    13,
+    32
+   ],
+   "content_box": [
+    6,
+    25,
+    150,
+    120
+   ],
+   "notes": "Alpha 0xBB body. Own BtClose set.",
+   "compose": {
+    "type": "grid",
+    "files": [
+     [
+      "UIWindow.img/EventWindow.backgrnd.top.left.png",
+      "UIWindow.img/EventWindow.backgrnd.top.center.png",
+      "UIWindow.img/EventWindow.backgrnd.top.right.png"
+     ],
+     [
+      "UIWindow.img/EventWindow.backgrnd.center.left.png",
+      "UIWindow.img/EventWindow.backgrnd.center.center.png",
+      "UIWindow.img/EventWindow.backgrnd.center.right.png"
+     ],
+     [
+      "UIWindow.img/EventWindow.backgrnd.bottom.left.png",
+      "UIWindow.img/EventWindow.backgrnd.bottom.center.png",
+      "UIWindow.img/EventWindow.backgrnd.bottom.right.png"
+     ]
+    ],
+    "center_size": [
+     150,
+     120
+    ]
+   }
+  },
+  {
+   "id": "raise_translucent",
+   "label": "Translucent white panel with title band (3x3 parts)",
+   "source": null,
+   "size": [
+    160,
+    145
+   ],
+   "cols": [
+    [
+     0,
+     5,
+     "fixed"
+    ],
+    [
+     5,
+     150,
+     "tile"
+    ],
+    [
+     155,
+     5,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     20,
+     "fixed"
+    ],
+    [
+     20,
+     120,
+     "tile"
+    ],
+    [
+     140,
+     5,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    11,
+    26
+   ],
+   "content_box": [
+    5,
+    20,
+    150,
+    120
+   ],
+   "notes": "Alpha 0x55 body; needs something behind it. Own BtClose set.",
+   "compose": {
+    "type": "grid",
+    "files": [
+     [
+      "UIWindow.img/raise.backgrnd.top.left.png",
+      "UIWindow.img/raise.backgrnd.top.center.png",
+      "UIWindow.img/raise.backgrnd.top.right.png"
+     ],
+     [
+      "UIWindow.img/raise.backgrnd.center.left.png",
+      "UIWindow.img/raise.backgrnd.center.center.png",
+      "UIWindow.img/raise.backgrnd.center.right.png"
+     ],
+     [
+      "UIWindow.img/raise.backgrnd.bottom.left.png",
+      "UIWindow.img/raise.backgrnd.bottom.center.png",
+      "UIWindow.img/raise.backgrnd.bottom.right.png"
+     ]
+    ],
+    "center_size": [
+     150,
+     120
+    ]
+   }
+  },
+  {
+   "id": "purple_gold",
+   "label": "Dark purple panel with gold border",
+   "source": "UIWindow.img/MultiLine.backgrnd.png",
+   "size": [
+    413,
+    118
+   ],
+   "cols": [
+    [
+     0,
+     16,
+     "fixed"
+    ],
+    [
+     16,
+     287,
+     "stretch"
+    ],
+    [
+     303,
+     110,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     37,
+     "fixed"
+    ],
+    [
+     37,
+     71,
+     "stretch"
+    ],
+    [
+     108,
+     10,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    127,
+    48
+   ],
+   "content_box": [
+    10,
+    10,
+    393,
+    98
+   ],
+   "notes": "Flat colour runs, stretch OK. Body alpha 0xAA. A 1px divider sits at about y=36.",
+   "members": [
+    "Synthesizing.backgrnd (dark purple, baked title)",
+    "FamilyTree.backgrnd (baked)"
+   ]
+  },
+  {
+   "id": "inner_box",
+   "label": "Beige inner box (section panel)",
+   "source": "UIWindow.img/Quest.backgrnd5.png",
+   "size": [
+    266,
+    117
+   ],
+   "cols": [
+    [
+     0,
+     8,
+     "fixed"
+    ],
+    [
+     8,
+     250,
+     "tile"
+    ],
+    [
+     258,
+     8,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     8,
+     "fixed"
+    ],
+    [
+     8,
+     101,
+     "tile"
+    ],
+    [
+     109,
+     8,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    17,
+    17
+   ],
+   "content_box": [
+    5,
+    5,
+    256,
+    107
+   ],
+   "notes": "Dithered: tile. Use as a sub-panel inside a window, not as a window."
+  },
+  {
+   "id": "minigame_panel",
+   "label": "Minigame panel: navy outline, screws, CLOSE tab",
+   "source": "UIWindow.img/MinigameTable.backgrnd.png",
+   "size": [
+    758,
+    470
+   ],
+   "cols": [
+    [
+     0,
+     20,
+     "fixed"
+    ],
+    [
+     20,
+     531,
+     "tile"
+    ],
+    [
+     551,
+     207,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     35,
+     "fixed"
+    ],
+    [
+     35,
+     397,
+     "tile"
+    ],
+    [
+     432,
+     38,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    228,
+    74
+   ],
+   "content_box": [
+    14,
+    35,
+    720,
+    390
+   ],
+   "notes": "CLOSE tab, scrollbar track and top-right corner are in the fixed 207px right column.",
+   "members": [
+    "Minigame.Omok/MemoryGame.backgrnd (baked)",
+    "ItemMove, MultiLine.backgrnd2"
+   ]
+  },
+  {
+   "id": "scroll_parchment",
+   "label": "Parchment scroll with rollers (vertical 3-slice; width fixed)",
+   "source": "UIWindow.img/UserList.Guild.Make.backgrnd.3.png",
+   "size": [
+    250,
+    307
+   ],
+   "cols": [
+    [
+     0,
+     250,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     45,
+     "fixed"
+    ],
+    [
+     45,
+     217,
+     "tile"
+    ],
+    [
+     262,
+     45,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    250,
+    91
+   ],
+   "content_box": [
+    28,
+    40,
+    194,
+    225
+   ],
+   "notes": "Wood grain is not repetitive: tiling shows a repeat; heights up to native are safe (crop). Keep width 250. Glow/knobs have alpha.",
+   "members": [
+    "UserList.Guild.Make.backgrnd.1/2 (short heights)",
+    "MakeMark.backgrnd.* (animation)",
+    "AriantMatch.Result.7-13 (320 wide, pink glow)",
+    "GuildRank.backgrnd (white scroll)"
+   ]
+  },
+  {
+   "id": "toast_blue",
+   "label": "Toast / FadeYesNo bubble (horizontal 3-slice)",
+   "source": "UIWindow.img/FadeYesNo.backgrnd.png",
+   "size": [
+    195,
+    44
+   ],
+   "cols": [
+    [
+     0,
+     55,
+     "fixed"
+    ],
+    [
+     55,
+     78,
+     "stretch"
+    ],
+    [
+     133,
+     62,
+     "fixed"
+    ]
+   ],
+   "rows": [
+    [
+     0,
+     44,
+     "fixed"
+    ]
+   ],
+   "native_exact": true,
+   "min_size": [
+    118,
+    44
+   ],
+   "content_box": [
+    8,
+    6,
+    150,
+    28
+   ],
+   "notes": "Height fixed. Pointer tail and divider are in the fixed right part.",
+   "members": [
+    "UIWindow.img/FadeYesNo.backgrnd2.png",
+    "UIWindow.img/FadeYesNo.backgrnd3.png",
+    "UIWindow.img/FadeYesNo.backgrnd4.png",
+    "UIWindow.img/FadeYesNo.backgrnd5.png",
+    "UIWindow.img/FadeYesNo.backgrnd6.png"
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "close",
+   "label": "Close (x)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtClose.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtClose.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtClose.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtClose.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "title bar, right side: x = W-19, y = 8 for a 12x12 (measured on baked X in RemoteGachapon; others inferred)",
+   "notes": ""
+  },
+  {
+   "id": "close_small",
+   "label": "Close, outlined 14x14",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtClose2.normal.0.png",
+     "size": [
+      14,
+      14
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtClose2.mouseOver.0.png",
+     "size": [
+      14,
+      14
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtClose2.pressed.0.png",
+     "size": [
+      14,
+      14
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtClose2.disabled.0.png",
+     "size": [
+      14,
+      14
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "translucent/dark panels (guess)",
+   "notes": ""
+  },
+  {
+   "id": "minimize",
+   "label": "Minimize",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtMin.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtMin.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtMin.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtMin.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "left of close (guess)",
+   "notes": ""
+  },
+  {
+   "id": "maximize",
+   "label": "Maximize",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtMax.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtMax.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtMax.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtMax.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "left of close (guess)",
+   "notes": ""
+  },
+  {
+   "id": "minimize2",
+   "label": "Collapse arrow (down)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtMin2.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtMin2.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtMin2.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtMin2.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "maximize2",
+   "label": "Expand arrow (up)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtMax2.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtMax2.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtMax2.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtMax2.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "close_edited",
+   "label": "Close (user edit)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Edited/BtClose.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Edited/BtClose.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Edited/BtClose.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Edited/BtClose.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "title bar, right side: x = W-19, y = 8 for a 12x12 (measured on baked X in RemoteGachapon; others inferred)",
+   "notes": ""
+  },
+  {
+   "id": "min_edited",
+   "label": "Minimize (user edit)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Edited/BtMin.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Edited/BtMin.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Edited/BtMin.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Edited/BtMin.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "max_edited",
+   "label": "Maximize (user edit, square glyph)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Edited/BtMax.normal.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Edited/BtMax.mouseOver.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Edited/BtMax.pressed.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Edited/BtMax.disabled.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": "files have no .0 suffix"
+  },
+  {
+   "id": "ok",
+   "label": "OK (big blue)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtOK.normal.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtOK.mouseOver.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtOK.pressed.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtOK.disabled.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtOK.keyFocused.0.png",
+     "size": [
+      67,
+      26
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "dialog footer, centred (OK) or as a centred pair (Yes/No)",
+   "notes": ""
+  },
+  {
+   "id": "ok_orange",
+   "label": "OK (small orange)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtOK2.normal.0.png",
+     "size": [
+      47,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtOK2.mouseOver.0.png",
+     "size": [
+      47,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtOK2.pressed.0.png",
+     "size": [
+      47,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtOK2.disabled.0.png",
+     "size": [
+      47,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtOK2.keyFocused.0.png",
+     "size": [
+      41,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "footer of windows and dialogs",
+   "notes": ""
+  },
+  {
+   "id": "cancel",
+   "label": "Cancel (big blue)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtCancel.normal.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtCancel.mouseOver.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtCancel.pressed.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtCancel.disabled.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtCancel.keyFocused.0.png",
+     "size": [
+      67,
+      26
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "dialog footer, centred (OK) or as a centred pair (Yes/No)",
+   "notes": ""
+  },
+  {
+   "id": "cancel_orange",
+   "label": "Cancel (small orange)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtCancel2.normal.0.png",
+     "size": [
+      47,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtCancel2.mouseOver.0.png",
+     "size": [
+      47,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtCancel2.pressed.0.png",
+     "size": [
+      47,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtCancel2.disabled.0.png",
+     "size": [
+      47,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtCancel2.keyFocused.0.png",
+     "size": [
+      41,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "footer of windows and dialogs",
+   "notes": ""
+  },
+  {
+   "id": "yes",
+   "label": "Yes (big blue)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtYes.normal.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtYes.mouseOver.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtYes.pressed.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtYes.disabled.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtYes.keyFocused.0.png",
+     "size": [
+      67,
+      26
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "dialog footer, centred (OK) or as a centred pair (Yes/No)",
+   "notes": ""
+  },
+  {
+   "id": "yes_orange",
+   "label": "Yes (small orange)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtYes2.normal.0.png",
+     "size": [
+      46,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtYes2.mouseOver.0.png",
+     "size": [
+      46,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtYes2.pressed.0.png",
+     "size": [
+      46,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtYes2.disabled.0.png",
+     "size": [
+      46,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtYes2.keyFocused.0.png",
+     "size": [
+      48,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "footer of windows and dialogs",
+   "notes": ""
+  },
+  {
+   "id": "no",
+   "label": "No (big blue)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtNo.normal.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtNo.mouseOver.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtNo.pressed.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtNo.disabled.0.png",
+     "size": [
+      65,
+      24
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtNo.keyFocused.0.png",
+     "size": [
+      67,
+      26
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "dialog footer, centred (OK) or as a centred pair (Yes/No)",
+   "notes": ""
+  },
+  {
+   "id": "no_orange",
+   "label": "No (small orange)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtNo2.normal.0.png",
+     "size": [
+      46,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtNo2.mouseOver.0.png",
+     "size": [
+      46,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtNo2.pressed.0.png",
+     "size": [
+      46,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtNo2.disabled.0.png",
+     "size": [
+      46,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtNo2.keyFocused.0.png",
+     "size": [
+      48,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "footer of windows and dialogs",
+   "notes": ""
+  },
+  {
+   "id": "send",
+   "label": "Send",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtSend.normal.0.png",
+     "size": [
+      52,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtSend.mouseOver.0.png",
+     "size": [
+      52,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtSend.pressed.0.png",
+     "size": [
+      52,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtSend.disabled.0.png",
+     "size": [
+      52,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtSend.keyFocused.0.png",
+     "size": [
+      53,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "receive",
+   "label": "Receive",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtReceive.normal.0.png",
+     "size": [
+      70,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtReceive.mouseOver.0.png",
+     "size": [
+      70,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtReceive.pressed.0.png",
+     "size": [
+      70,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtReceive.disabled.0.png",
+     "size": [
+      70,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtReceive.keyFocused.0.png",
+     "size": [
+      71,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "del",
+   "label": "Delete",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtDel.normal.0.png",
+     "size": [
+      70,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtDel.mouseOver.0.png",
+     "size": [
+      70,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtDel.pressed.0.png",
+     "size": [
+      70,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtDel.disabled.0.png",
+     "size": [
+      70,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtDel.keyFocused.0.png",
+     "size": [
+      71,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "decide",
+   "label": "Decide",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtDecide.normal.0.png",
+     "size": [
+      44,
+      17
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtDecide.mouseOver.0.png",
+     "size": [
+      44,
+      17
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtDecide.pressed.0.png",
+     "size": [
+      44,
+      17
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtDecide.disabled.0.png",
+     "size": [
+      44,
+      17
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtDecide.keyFocused.0.png",
+     "size": [
+      47,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "qgiveup",
+   "label": "Give up",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtQGiveup.normal.0.png",
+     "size": [
+      35,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtQGiveup.mouseOver.0.png",
+     "size": [
+      35,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtQGiveup.pressed.0.png",
+     "size": [
+      35,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtQGiveup.disabled.0.png",
+     "size": [
+      35,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtQGiveup.keyFocused.0.png",
+     "size": [
+      37,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "macro",
+   "label": "Macro",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtMacro.normal.0.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtMacro.mouseOver.0.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtMacro.pressed.0.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtMacro.disabled.0.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "keyFocused": {
+     "file": "Basic.img/BtMacro.keyFocused.0.png",
+     "size": [
+      50,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled",
+    "keyFocused"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap. keyFocused is a yellow outline drawn over the button.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "browse",
+   "label": "Browse (user edit)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Edited/BtBrowse.normal.0.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Edited/BtBrowse.mouseOver.0.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Edited/BtBrowse.pressed.0.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Edited/BtBrowse.disabled.0.png",
+     "size": [
+      48,
+      18
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "play",
+   "label": "Play (user edit)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "Edited/BtPlay.normal.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "Edited/BtPlay.mouseOver.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "Edited/BtPlay.pressed.png",
+     "size": [
+      48,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "Edited/BtPlay.disabled.png",
+     "size": [
+      48,
+      18
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "arrow_up",
+   "label": "UP arrow 12px",
+   "kind": "icon_button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtUP.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtUP.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtUP.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtUP.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "arrow_down",
+   "label": "Down arrow 12px",
+   "kind": "icon_button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtDown.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtDown.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtDown.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtDown.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "arrow_hide",
+   "label": "Hide arrow 12px",
+   "kind": "icon_button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtHide.normal.0.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtHide.mouseOver.0.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtHide.pressed.0.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtHide.disabled.0.png",
+     "size": [
+      13,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "arrow_hide2",
+   "label": "Hide2 arrow 12px",
+   "kind": "icon_button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtHide2.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtHide2.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtHide2.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtHide2.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "arrow_hide3",
+   "label": "Hide3 arrow 12px",
+   "kind": "icon_button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtHide3.normal.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtHide3.mouseOver.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtHide3.pressed.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtHide3.disabled.0.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "dropdown_square",
+   "label": "Small blue dropdown button",
+   "kind": "icon_button",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/BtComboBox.normal.0.png",
+     "size": [
+      17,
+      16
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/BtComboBox.mouseOver.0.png",
+     "size": [
+      17,
+      16
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/BtComboBox.pressed.0.png",
+     "size": [
+      17,
+      16
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/BtComboBox.disabled.0.png",
+     "size": [
+      17,
+      16
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "checkbox",
+   "label": "Checkbox 12x12",
+   "kind": "checkbox",
+   "parts": {
+    "0": {
+     "file": "Basic.img/CheckBox.0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "1": {
+     "file": "Basic.img/CheckBox.1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "2": {
+     "file": "Basic.img/CheckBox.2.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "3": {
+     "file": "Basic.img/CheckBox.3.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "0 unchecked",
+    "1 checked",
+    "2 disabled",
+    "3 disabled+checked"
+   ],
+   "crop": null,
+   "assembly": "One sprite; label text to its right.",
+   "typical_position": "left of its label, 4px gap (guess)",
+   "notes": "Memo.check0/check1 are a near-duplicate pair."
+  },
+  {
+   "id": "combobox1",
+   "label": "Combo box (cream)",
+   "kind": "combobox",
+   "parts": {
+    "normal.0": {
+     "file": "Basic.img/ComboBox.normal.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "normal.1": {
+     "file": "Basic.img/ComboBox.normal.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "normal.2": {
+     "file": "Basic.img/ComboBox.normal.2.png",
+     "size": [
+      18,
+      17
+     ]
+    },
+    "mouseOver.0": {
+     "file": "Basic.img/ComboBox.mouseOver.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "mouseOver.1": {
+     "file": "Basic.img/ComboBox.mouseOver.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "mouseOver.2": {
+     "file": "Basic.img/ComboBox.mouseOver.2.png",
+     "size": [
+      18,
+      17
+     ]
+    },
+    "pressed.0": {
+     "file": "Basic.img/ComboBox.pressed.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "pressed.1": {
+     "file": "Basic.img/ComboBox.pressed.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "pressed.2": {
+     "file": "Basic.img/ComboBox.pressed.2.png",
+     "size": [
+      18,
+      17
+     ]
+    },
+    "selected.0": {
+     "file": "Basic.img/ComboBox.selected.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "selected.1": {
+     "file": "Basic.img/ComboBox.selected.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "selected.2": {
+     "file": "Basic.img/ComboBox.selected.2.png",
+     "size": [
+      18,
+      17
+     ]
+    },
+    "disabled.0": {
+     "file": "Basic.img/ComboBox.disabled.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "disabled.1": {
+     "file": "Basic.img/ComboBox.disabled.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "disabled.2": {
+     "file": "Basic.img/ComboBox.disabled.2.png",
+     "size": [
+      18,
+      17
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "selected",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": ".0 left cap (5px) + .1 (5px) tiled to width + .2 arrow cap. Height 17.",
+   "typical_position": "inside content area, right of a label",
+   "notes": "Verified by composing. Dropdown list itself has no art (client fills a rect)."
+  },
+  {
+   "id": "combobox3",
+   "label": "Combo box (tan)",
+   "kind": "combobox",
+   "parts": {
+    "normal.0": {
+     "file": "Basic.img/ComboBox3.normal.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "normal.1": {
+     "file": "Basic.img/ComboBox3.normal.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "normal.2": {
+     "file": "Basic.img/ComboBox3.normal.2.png",
+     "size": [
+      17,
+      17
+     ]
+    },
+    "mouseOver.0": {
+     "file": "Basic.img/ComboBox3.mouseOver.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "mouseOver.1": {
+     "file": "Basic.img/ComboBox3.mouseOver.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "mouseOver.2": {
+     "file": "Basic.img/ComboBox3.mouseOver.2.png",
+     "size": [
+      17,
+      17
+     ]
+    },
+    "pressed.0": {
+     "file": "Basic.img/ComboBox3.pressed.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "pressed.1": {
+     "file": "Basic.img/ComboBox3.pressed.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "pressed.2": {
+     "file": "Basic.img/ComboBox3.pressed.2.png",
+     "size": [
+      17,
+      17
+     ]
+    },
+    "selected.0": {
+     "file": "Basic.img/ComboBox3.selected.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "selected.1": {
+     "file": "Basic.img/ComboBox3.selected.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "selected.2": {
+     "file": "Basic.img/ComboBox3.selected.2.png",
+     "size": [
+      17,
+      17
+     ]
+    },
+    "disabled.0": {
+     "file": "Basic.img/ComboBox3.disabled.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "disabled.1": {
+     "file": "Basic.img/ComboBox3.disabled.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "disabled.2": {
+     "file": "Basic.img/ComboBox3.disabled.2.png",
+     "size": [
+      17,
+      17
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "selected",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": ".0 left cap (5px) + .1 (5px) tiled to width + .2 arrow cap. Height 17.",
+   "typical_position": "inside content area, right of a label",
+   "notes": "Verified by composing. Dropdown list itself has no art (client fills a rect)."
+  },
+  {
+   "id": "combobox4",
+   "label": "Combo box (blue-outline)",
+   "kind": "combobox",
+   "parts": {
+    "normal.0": {
+     "file": "Basic.img/ComboBox4.normal.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "normal.1": {
+     "file": "Basic.img/ComboBox4.normal.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "normal.2": {
+     "file": "Basic.img/ComboBox4.normal.2.png",
+     "size": [
+      17,
+      17
+     ]
+    },
+    "mouseOver.0": {
+     "file": "Basic.img/ComboBox4.mouseOver.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "mouseOver.1": {
+     "file": "Basic.img/ComboBox4.mouseOver.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "mouseOver.2": {
+     "file": "Basic.img/ComboBox4.mouseOver.2.png",
+     "size": [
+      17,
+      17
+     ]
+    },
+    "pressed.0": {
+     "file": "Basic.img/ComboBox4.pressed.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "pressed.1": {
+     "file": "Basic.img/ComboBox4.pressed.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "pressed.2": {
+     "file": "Basic.img/ComboBox4.pressed.2.png",
+     "size": [
+      17,
+      17
+     ]
+    },
+    "selected.0": {
+     "file": "Basic.img/ComboBox4.selected.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "selected.1": {
+     "file": "Basic.img/ComboBox4.selected.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "selected.2": {
+     "file": "Basic.img/ComboBox4.selected.2.png",
+     "size": [
+      17,
+      17
+     ]
+    },
+    "disabled.0": {
+     "file": "Basic.img/ComboBox4.disabled.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "disabled.1": {
+     "file": "Basic.img/ComboBox4.disabled.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "disabled.2": {
+     "file": "Basic.img/ComboBox4.disabled.2.png",
+     "size": [
+      17,
+      17
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "selected",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": ".0 left cap (5px) + .1 (5px) tiled to width + .2 arrow cap. Height 17.",
+   "typical_position": "inside content area, right of a label",
+   "notes": "Verified by composing. Dropdown list itself has no art (client fills a rect)."
+  },
+  {
+   "id": "combobox5",
+   "label": "Combo box (white/black)",
+   "kind": "combobox",
+   "parts": {
+    "normal.0": {
+     "file": "Basic.img/ComboBox5.normal.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "normal.1": {
+     "file": "Basic.img/ComboBox5.normal.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "normal.2": {
+     "file": "Basic.img/ComboBox5.normal.2.png",
+     "size": [
+      18,
+      17
+     ]
+    },
+    "mouseOver.0": {
+     "file": "Basic.img/ComboBox5.mouseOver.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "mouseOver.1": {
+     "file": "Basic.img/ComboBox5.mouseOver.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "mouseOver.2": {
+     "file": "Basic.img/ComboBox5.mouseOver.2.png",
+     "size": [
+      18,
+      17
+     ]
+    },
+    "pressed.0": {
+     "file": "Basic.img/ComboBox5.pressed.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "pressed.1": {
+     "file": "Basic.img/ComboBox5.pressed.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "pressed.2": {
+     "file": "Basic.img/ComboBox5.pressed.2.png",
+     "size": [
+      18,
+      17
+     ]
+    },
+    "selected.0": {
+     "file": "Basic.img/ComboBox5.selected.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "selected.1": {
+     "file": "Basic.img/ComboBox5.selected.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "selected.2": {
+     "file": "Basic.img/ComboBox5.selected.2.png",
+     "size": [
+      18,
+      17
+     ]
+    },
+    "disabled.0": {
+     "file": "Basic.img/ComboBox5.disabled.0.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "disabled.1": {
+     "file": "Basic.img/ComboBox5.disabled.1.png",
+     "size": [
+      5,
+      17
+     ]
+    },
+    "disabled.2": {
+     "file": "Basic.img/ComboBox5.disabled.2.png",
+     "size": [
+      18,
+      17
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "selected",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": ".0 left cap (5px) + .1 (5px) tiled to width + .2 arrow cap. Height 17.",
+   "typical_position": "inside content area, right of a label",
+   "notes": "Verified by composing. Dropdown list itself has no art (client fills a rect)."
+  },
+  {
+   "id": "combobox2",
+   "label": "Combo box (dark blue, single piece 81x20)",
+   "kind": "combobox",
+   "parts": {
+    "normal": {
+     "file": "Basic.img/ComboBox2.normal.0.png",
+     "size": [
+      81,
+      20
+     ]
+    },
+    "mouseOver": {
+     "file": "Basic.img/ComboBox2.mouseOver.0.png",
+     "size": [
+      81,
+      20
+     ]
+    },
+    "pressed": {
+     "file": "Basic.img/ComboBox2.pressed.0.png",
+     "size": [
+      81,
+      20
+     ]
+    },
+    "disabled": {
+     "file": "Basic.img/ComboBox2.disabled.0.png",
+     "size": [
+      81,
+      20
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "Fixed width sprite; 3-slice horizontally if a different width is needed.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "combobox_maker",
+   "label": "Maker combo box",
+   "kind": "combobox",
+   "parts": {
+    "base": {
+     "file": "UIWindow.img/Maker.ComboBox1.base.png",
+     "size": [
+      75,
+      17
+     ]
+    },
+    "t": {
+     "file": "UIWindow.img/Maker.ComboBox1.t.png",
+     "size": [
+      75,
+      3
+     ]
+    },
+    "c": {
+     "file": "UIWindow.img/Maker.ComboBox1.c.png",
+     "size": [
+      75,
+      1
+     ]
+    },
+    "b": {
+     "file": "UIWindow.img/Maker.ComboBox1.b.png",
+     "size": [
+      75,
+      3
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "base = closed box 75x17; t + c*n + b = open list 75 wide. ComboBox2 = same at 140 wide.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "vscroll1",
+   "label": "Vertical scrollbar 1 (grey/cyan)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/VScr.disabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/VScr.disabled.next.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/VScr.disabled.prev.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/VScr.enabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/VScr.enabled.next0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/VScr.enabled.next1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/VScr.enabled.prev0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/VScr.enabled.prev1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/VScr.enabled.thumb0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/VScr.enabled.thumb1.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "flush with the right edge of the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "vscroll2",
+   "label": "Vertical scrollbar 2 (brown)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/VScr2.disabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/VScr2.disabled.next.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/VScr2.disabled.prev.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/VScr2.enabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/VScr2.enabled.next0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/VScr2.enabled.next1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/VScr2.enabled.prev0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/VScr2.enabled.prev1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/VScr2.enabled.thumb0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/VScr2.enabled.thumb1.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "flush with the right edge of the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "vscroll3",
+   "label": "Vertical scrollbar 3 (white/blue)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/VScr3.disabled.base.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/VScr3.disabled.next.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/VScr3.disabled.prev.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/VScr3.enabled.base.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/VScr3.enabled.next0.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/VScr3.enabled.next1.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.next2": {
+     "file": "Basic.img/VScr3.enabled.next2.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/VScr3.enabled.prev0.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/VScr3.enabled.prev1.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.prev2": {
+     "file": "Basic.img/VScr3.enabled.prev2.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/VScr3.enabled.thumb0.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/VScr3.enabled.thumb1.png",
+     "size": [
+      13,
+      12
+     ]
+    },
+    "enabled.thumb2": {
+     "file": "Basic.img/VScr3.enabled.thumb2.png",
+     "size": [
+      13,
+      12
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "flush with the right edge of the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "vscroll4",
+   "label": "Vertical scrollbar 4 (blue, wide)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/VScr4.disabled.base.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/VScr4.disabled.next.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/VScr4.disabled.prev.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/VScr4.enabled.base.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/VScr4.enabled.next0.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/VScr4.enabled.next1.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next2": {
+     "file": "Basic.img/VScr4.enabled.next2.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/VScr4.enabled.prev0.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/VScr4.enabled.prev1.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev2": {
+     "file": "Basic.img/VScr4.enabled.prev2.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/VScr4.enabled.thumb0.png",
+     "size": [
+      15,
+      25
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/VScr4.enabled.thumb1.png",
+     "size": [
+      15,
+      25
+     ]
+    },
+    "enabled.thumb2": {
+     "file": "Basic.img/VScr4.enabled.thumb2.png",
+     "size": [
+      15,
+      25
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "flush with the right edge of the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "vscroll5",
+   "label": "Vertical scrollbar 5 (translucent purple)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/VScr5.disabled.base.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/VScr5.disabled.next.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/VScr5.disabled.prev.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/VScr5.enabled.base.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/VScr5.enabled.next0.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/VScr5.enabled.next1.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next2": {
+     "file": "Basic.img/VScr5.enabled.next2.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/VScr5.enabled.prev0.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/VScr5.enabled.prev1.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev2": {
+     "file": "Basic.img/VScr5.enabled.prev2.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/VScr5.enabled.thumb0.png",
+     "size": [
+      15,
+      25
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/VScr5.enabled.thumb1.png",
+     "size": [
+      15,
+      25
+     ]
+    },
+    "enabled.thumb2": {
+     "file": "Basic.img/VScr5.enabled.thumb2.png",
+     "size": [
+      15,
+      25
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "flush with the right edge of the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "vscroll6",
+   "label": "Vertical scrollbar 6 (dark/gold)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/VScr6.disabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/VScr6.disabled.next.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/VScr6.disabled.prev.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/VScr6.enabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/VScr6.enabled.next0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/VScr6.enabled.next1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/VScr6.enabled.prev0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/VScr6.enabled.prev1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/VScr6.enabled.thumb0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/VScr6.enabled.thumb1.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "flush with the right edge of the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "vscroll7",
+   "label": "Vertical scrollbar 7 (orange)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/VScr7.disabled.base.png",
+     "size": [
+      15,
+      14
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/VScr7.disabled.next.png",
+     "size": [
+      15,
+      14
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/VScr7.disabled.prev.png",
+     "size": [
+      15,
+      14
+     ]
+    },
+    "disabled.thumb": {
+     "file": "Basic.img/VScr7.disabled.thumb.png",
+     "size": [
+      15,
+      25
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/VScr7.enabled.base.png",
+     "size": [
+      15,
+      14
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/VScr7.enabled.next0.png",
+     "size": [
+      15,
+      14
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/VScr7.enabled.next1.png",
+     "size": [
+      15,
+      14
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/VScr7.enabled.prev0.png",
+     "size": [
+      15,
+      14
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/VScr7.enabled.prev1.png",
+     "size": [
+      15,
+      14
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/VScr7.enabled.thumb0.png",
+     "size": [
+      15,
+      25
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/VScr7.enabled.thumb1.png",
+     "size": [
+      15,
+      25
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "flush with the right edge of the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "vscroll8",
+   "label": "Vertical scrollbar 8 (beige)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/VScr8.disabled.base.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/VScr8.disabled.next.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/VScr8.disabled.prev.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/VScr8.enabled.base.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/VScr8.enabled.next0.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/VScr8.enabled.next1.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.next2": {
+     "file": "Basic.img/VScr8.enabled.next2.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/VScr8.enabled.prev0.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/VScr8.enabled.prev1.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.prev2": {
+     "file": "Basic.img/VScr8.enabled.prev2.png",
+     "size": [
+      15,
+      13
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/VScr8.enabled.thumb0.png",
+     "size": [
+      13,
+      25
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/VScr8.enabled.thumb1.png",
+     "size": [
+      13,
+      25
+     ]
+    },
+    "enabled.thumb2": {
+     "file": "Basic.img/VScr8.enabled.thumb2.png",
+     "size": [
+      13,
+      25
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "flush with the right edge of the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "hscroll1",
+   "label": "Horizontal scrollbar 1 (grey/cyan)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/HScr.disabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/HScr.disabled.next.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/HScr.disabled.prev.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/HScr.enabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/HScr.enabled.next0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/HScr.enabled.next1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/HScr.enabled.prev0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/HScr.enabled.prev1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/HScr.enabled.thumb0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/HScr.enabled.thumb1.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "under the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "hscroll2",
+   "label": "Horizontal scrollbar 2 (brown)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/HScr2.disabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/HScr2.disabled.next.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/HScr2.disabled.prev.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/HScr2.enabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/HScr2.enabled.next0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/HScr2.enabled.next1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/HScr2.enabled.prev0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/HScr2.enabled.prev1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/HScr2.enabled.thumb0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/HScr2.enabled.thumb1.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "under the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "hscroll3",
+   "label": "Horizontal scrollbar 3 (white/blue)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/HScr3.disabled.base.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/HScr3.disabled.next.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/HScr3.disabled.prev.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/HScr3.enabled.base.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/HScr3.enabled.next0.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/HScr3.enabled.next1.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.next2": {
+     "file": "Basic.img/HScr3.enabled.next2.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/HScr3.enabled.prev0.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/HScr3.enabled.prev1.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.prev2": {
+     "file": "Basic.img/HScr3.enabled.prev2.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/HScr3.enabled.thumb0.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/HScr3.enabled.thumb1.png",
+     "size": [
+      12,
+      13
+     ]
+    },
+    "enabled.thumb2": {
+     "file": "Basic.img/HScr3.enabled.thumb2.png",
+     "size": [
+      12,
+      13
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "under the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "hscroll4",
+   "label": "Horizontal scrollbar 4 (blue, wide)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/HScr4.disabled.base.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/HScr4.disabled.next.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/HScr4.disabled.prev.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/HScr4.enabled.base.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/HScr4.enabled.next0.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/HScr4.enabled.next1.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.next2": {
+     "file": "Basic.img/HScr4.enabled.next2.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/HScr4.enabled.prev0.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/HScr4.enabled.prev1.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.prev2": {
+     "file": "Basic.img/HScr4.enabled.prev2.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/HScr4.enabled.thumb0.png",
+     "size": [
+      25,
+      15
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/HScr4.enabled.thumb1.png",
+     "size": [
+      25,
+      15
+     ]
+    },
+    "enabled.thumb2": {
+     "file": "Basic.img/HScr4.enabled.thumb2.png",
+     "size": [
+      25,
+      15
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "under the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "hscroll5",
+   "label": "Horizontal scrollbar 5 (translucent purple)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/HScr5.disabled.base.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/HScr5.disabled.next.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/HScr5.disabled.prev.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/HScr5.enabled.base.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/HScr5.enabled.next0.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/HScr5.enabled.next1.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.next2": {
+     "file": "Basic.img/HScr5.enabled.next2.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/HScr5.enabled.prev0.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/HScr5.enabled.prev1.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.prev2": {
+     "file": "Basic.img/HScr5.enabled.prev2.png",
+     "size": [
+      13,
+      15
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/HScr5.enabled.thumb0.png",
+     "size": [
+      25,
+      15
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/HScr5.enabled.thumb1.png",
+     "size": [
+      25,
+      15
+     ]
+    },
+    "enabled.thumb2": {
+     "file": "Basic.img/HScr5.enabled.thumb2.png",
+     "size": [
+      25,
+      15
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "under the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "hscroll6",
+   "label": "Horizontal scrollbar 6 (grey/cyan)",
+   "kind": "scrollbar",
+   "parts": {
+    "disabled.base": {
+     "file": "Basic.img/HScr6.disabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.next": {
+     "file": "Basic.img/HScr6.disabled.next.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "disabled.prev": {
+     "file": "Basic.img/HScr6.disabled.prev.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.base": {
+     "file": "Basic.img/HScr6.enabled.base.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next0": {
+     "file": "Basic.img/HScr6.enabled.next0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.next1": {
+     "file": "Basic.img/HScr6.enabled.next1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev0": {
+     "file": "Basic.img/HScr6.enabled.prev0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.prev1": {
+     "file": "Basic.img/HScr6.enabled.prev1.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb0": {
+     "file": "Basic.img/HScr6.enabled.thumb0.png",
+     "size": [
+      12,
+      12
+     ]
+    },
+    "enabled.thumb1": {
+     "file": "Basic.img/HScr6.enabled.thumb1.png",
+     "size": [
+      12,
+      12
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled",
+    "prev/next/thumb: 0 normal, 1 pressed or hover (2 = third state where present)"
+   ],
+   "crop": null,
+   "assembly": "prev arrow at start, base tiled between, next arrow at end, thumb on the track. Verified by composing.",
+   "typical_position": "under the list it scrolls",
+   "notes": "Thickness = base size across the bar."
+  },
+  {
+   "id": "slider",
+   "label": "Slider (volume etc.)",
+   "kind": "slider",
+   "parts": {
+    "left": {
+     "file": "Basic.img/Slider.left.png",
+     "size": [
+      3,
+      8
+     ]
+    },
+    "mid": {
+     "file": "Basic.img/Slider.mid.png",
+     "size": [
+      1,
+      8
+     ]
+    },
+    "right": {
+     "file": "Basic.img/Slider.right.png",
+     "size": [
+      3,
+      8
+     ]
+    },
+    "thumbNormal": {
+     "file": "Basic.img/Slider.thumbNormal.png",
+     "size": [
+      22,
+      14
+     ]
+    },
+    "thumbMouseOver": {
+     "file": "Basic.img/Slider.thumbMouseOver.png",
+     "size": [
+      22,
+      14
+     ]
+    },
+    "thumbPressed": {
+     "file": "Basic.img/Slider.thumbPressed.png",
+     "size": [
+      22,
+      14
+     ]
+    },
+    "thumbDisabled": {
+     "file": "Basic.img/Slider.thumbDisabled.png",
+     "size": [
+      22,
+      14
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "left + mid tiled + right = 8px track; thumb 22x14 centred on it (3px above the track).",
+   "typical_position": "SysOpt rows",
+   "notes": ""
+  },
+  {
+   "id": "tab1",
+   "label": "Tab strip 1",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab.left0.png",
+     "size": [
+      6,
+      24
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab.left1.png",
+     "size": [
+      6,
+      24
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab.fill0.png",
+     "size": [
+      1,
+      24
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab.fill1.png",
+     "size": [
+      1,
+      24
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab.middle0.png",
+     "size": [
+      13,
+      24
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab.middle1.png",
+     "size": [
+      13,
+      24
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab.middle2.png",
+     "size": [
+      13,
+      24
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab.right0.png",
+     "size": [
+      12,
+      24
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab.right1.png",
+     "size": [
+      12,
+      24
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "folder tabs on dark blue strip"
+  },
+  {
+   "id": "tab2",
+   "label": "Tab strip 2",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab2.left0.png",
+     "size": [
+      4,
+      19
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab2.left1.png",
+     "size": [
+      4,
+      19
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab2.fill0.png",
+     "size": [
+      1,
+      19
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab2.fill1.png",
+     "size": [
+      1,
+      19
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab2.middle0.png",
+     "size": [
+      8,
+      19
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab2.middle1.png",
+     "size": [
+      8,
+      19
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab2.middle2.png",
+     "size": [
+      8,
+      19
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab2.right0.png",
+     "size": [
+      4,
+      19
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab2.right1.png",
+     "size": [
+      4,
+      19
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "small pink/grey, 19px"
+  },
+  {
+   "id": "tab3",
+   "label": "Tab strip 3",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab3.left0.png",
+     "size": [
+      6,
+      21
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab3.left1.png",
+     "size": [
+      6,
+      21
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab3.fill0.png",
+     "size": [
+      1,
+      21
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab3.fill1.png",
+     "size": [
+      1,
+      21
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab3.middle0.png",
+     "size": [
+      12,
+      21
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab3.middle1.png",
+     "size": [
+      12,
+      21
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab3.middle2.png",
+     "size": [
+      12,
+      21
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab3.right0.png",
+     "size": [
+      6,
+      21
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab3.right1.png",
+     "size": [
+      6,
+      21
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "pink/grey, 21px"
+  },
+  {
+   "id": "tab4",
+   "label": "Tab strip 4",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab4.left0.png",
+     "size": [
+      10,
+      29
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab4.left1.png",
+     "size": [
+      10,
+      29
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab4.fill0.png",
+     "size": [
+      1,
+      29
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab4.fill1.png",
+     "size": [
+      1,
+      29
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab4.middle0.png",
+     "size": [
+      12,
+      29
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab4.middle1.png",
+     "size": [
+      12,
+      29
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab4.middle2.png",
+     "size": [
+      12,
+      29
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab4.right0.png",
+     "size": [
+      6,
+      29
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab4.right1.png",
+     "size": [
+      6,
+      29
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "large folder tabs, 29px"
+  },
+  {
+   "id": "tab5",
+   "label": "Tab strip 5",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab5.left0.png",
+     "size": [
+      6,
+      21
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab5.left1.png",
+     "size": [
+      6,
+      21
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab5.fill0.png",
+     "size": [
+      1,
+      21
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab5.fill1.png",
+     "size": [
+      1,
+      21
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab5.middle0.png",
+     "size": [
+      12,
+      21
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab5.middle1.png",
+     "size": [
+      12,
+      21
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab5.middle2.png",
+     "size": [
+      12,
+      21
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab5.right0.png",
+     "size": [
+      6,
+      21
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab5.right1.png",
+     "size": [
+      6,
+      21
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "pink/grey with red underline: sits on the red divider (top y = 24 when the red line is at y=42..44)"
+  },
+  {
+   "id": "tab6",
+   "label": "Tab strip 6",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab6.left0.png",
+     "size": [
+      4,
+      20
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab6.left1.png",
+     "size": [
+      4,
+      21
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab6.fill0.png",
+     "size": [
+      1,
+      20
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab6.fill1.png",
+     "size": [
+      1,
+      21
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab6.middle0.png",
+     "size": [
+      8,
+      20
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab6.middle1.png",
+     "size": [
+      8,
+      21
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab6.middle2.png",
+     "size": [
+      8,
+      21
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab6.right0.png",
+     "size": [
+      4,
+      20
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab6.right1.png",
+     "size": [
+      4,
+      21
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "pink/grey, hanging style, 20-21px"
+  },
+  {
+   "id": "tab7",
+   "label": "Tab strip 7",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab7.left0.png",
+     "size": [
+      4,
+      20
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab7.left1.png",
+     "size": [
+      4,
+      20
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab7.fill0.png",
+     "size": [
+      1,
+      20
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab7.fill1.png",
+     "size": [
+      1,
+      20
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab7.middle0.png",
+     "size": [
+      9,
+      20
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab7.middle1.png",
+     "size": [
+      9,
+      20
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab7.middle2.png",
+     "size": [
+      9,
+      20
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab7.right0.png",
+     "size": [
+      4,
+      20
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab7.right1.png",
+     "size": [
+      4,
+      20
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "flat pale tabs, 20px"
+  },
+  {
+   "id": "tab8",
+   "label": "Tab strip 8",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab8.left0.png",
+     "size": [
+      3,
+      17
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab8.left1.png",
+     "size": [
+      3,
+      17
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab8.fill0.png",
+     "size": [
+      1,
+      17
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab8.fill1.png",
+     "size": [
+      1,
+      17
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab8.middle0.png",
+     "size": [
+      6,
+      17
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab8.middle1.png",
+     "size": [
+      6,
+      17
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab8.middle2.png",
+     "size": [
+      6,
+      17
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab8.right0.png",
+     "size": [
+      3,
+      17
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab8.right1.png",
+     "size": [
+      3,
+      17
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "tiny, 17px"
+  },
+  {
+   "id": "tab9",
+   "label": "Tab strip 9",
+   "kind": "tabs",
+   "parts": {
+    "left0": {
+     "file": "Basic.img/Tab9.left0.png",
+     "size": [
+      4,
+      18
+     ]
+    },
+    "left1": {
+     "file": "Basic.img/Tab9.left1.png",
+     "size": [
+      4,
+      20
+     ]
+    },
+    "fill0": {
+     "file": "Basic.img/Tab9.fill0.png",
+     "size": [
+      2,
+      18
+     ]
+    },
+    "fill1": {
+     "file": "Basic.img/Tab9.fill1.png",
+     "size": [
+      2,
+      20
+     ]
+    },
+    "middle0": {
+     "file": "Basic.img/Tab9.middle0.png",
+     "size": [
+      8,
+      18
+     ]
+    },
+    "middle1": {
+     "file": "Basic.img/Tab9.middle1.png",
+     "size": [
+      8,
+      18
+     ]
+    },
+    "middle2": {
+     "file": "Basic.img/Tab9.middle2.png",
+     "size": [
+      8,
+      18
+     ]
+    },
+    "right0": {
+     "file": "Basic.img/Tab9.right0.png",
+     "size": [
+      4,
+      18
+     ]
+    },
+    "right1": {
+     "file": "Basic.img/Tab9.right1.png",
+     "size": [
+      4,
+      20
+     ]
+    }
+   },
+   "states": [
+    "0 = unselected",
+    "1 = selected",
+    "middle0 = both neighbours unselected",
+    "middle1 = left neighbour selected",
+    "middle2 = right neighbour selected"
+   ],
+   "crop": null,
+   "assembly": "left, then per tab: fill tiled to label width; between tabs one middle; end with right. Bottom-align parts. Verified by composing 3 tabs.",
+   "typical_position": "top of content, under the title bar",
+   "notes": "orange/grey, selected 2px taller"
+  },
+  {
+   "id": "item_tab_labels",
+   "label": "Tab label sprites (Equip/Use/Set-up/Etc/Cash)",
+   "kind": "label",
+   "parts": {
+    "enabled.0": {
+     "file": "UIWindow.img/Item.Tab.enabled.0.png",
+     "size": [
+      22,
+      11
+     ]
+    },
+    "enabled.1": {
+     "file": "UIWindow.img/Item.Tab.enabled.1.png",
+     "size": [
+      13,
+      9
+     ]
+    },
+    "enabled.2": {
+     "file": "UIWindow.img/Item.Tab.enabled.2.png",
+     "size": [
+      26,
+      11
+     ]
+    },
+    "enabled.3": {
+     "file": "UIWindow.img/Item.Tab.enabled.3.png",
+     "size": [
+      13,
+      9
+     ]
+    },
+    "enabled.4": {
+     "file": "UIWindow.img/Item.Tab.enabled.4.png",
+     "size": [
+      20,
+      8
+     ]
+    },
+    "disabled.0": {
+     "file": "UIWindow.img/Item.Tab.disabled.0.png",
+     "size": [
+      24,
+      11
+     ]
+    },
+    "disabled.1": {
+     "file": "UIWindow.img/Item.Tab.disabled.1.png",
+     "size": [
+      16,
+      9
+     ]
+    },
+    "disabled.2": {
+     "file": "UIWindow.img/Item.Tab.disabled.2.png",
+     "size": [
+      27,
+      11
+     ]
+    },
+    "disabled.3": {
+     "file": "UIWindow.img/Item.Tab.disabled.3.png",
+     "size": [
+      14,
+      9
+     ]
+    },
+    "disabled.4": {
+     "file": "UIWindow.img/Item.Tab.disabled.4.png",
+     "size": [
+      21,
+      8
+     ]
+    }
+   },
+   "states": [
+    "enabled",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "Centre over a tab fill. Also Skill.Tab (I-IV), Quest.Tab, Shop.TabBuy/TabSell. These are baked words, use a pixel font for custom labels.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "blue_header",
+   "label": "Blue section header bar (user edit)",
+   "kind": "header",
+   "parts": {
+    "left": {
+     "file": "Edited/titleBackgroundW.png",
+     "size": [
+      27,
+      27
+     ]
+    },
+    "fill": {
+     "file": "Edited/titleBackgroundC.png",
+     "size": [
+      27,
+      27
+     ]
+    },
+    "right": {
+     "file": "Edited/titleBackgroundE.png",
+     "size": [
+      27,
+      27
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "left + fill tiled + right; 27px tall. Verified.",
+   "typical_position": "x = 6-8, y = 26 in title windows (measured on AdminClaim: [7,26,254,25])",
+   "notes": ""
+  },
+  {
+   "id": "table_header",
+   "label": "Table column header (user edit)",
+   "kind": "header",
+   "parts": {
+    "w": {
+     "file": "Edited/tableColumnW.png",
+     "size": [
+      18,
+      18
+     ]
+    },
+    "c": {
+     "file": "Edited/tableColumnC.png",
+     "size": [
+      18,
+      18
+     ]
+    },
+    "e": {
+     "file": "Edited/tableColumnE.png",
+     "size": [
+      18,
+      18
+     ]
+    },
+    "sel_w": {
+     "file": "Edited/tableColumnSelectedW.png",
+     "size": [
+      18,
+      18
+     ]
+    },
+    "sel_c": {
+     "file": "Edited/tableColumnSelectedC.png",
+     "size": [
+      18,
+      18
+     ]
+    },
+    "sel_e": {
+     "file": "Edited/tableColumnSelectedE.png",
+     "size": [
+      18,
+      18
+     ]
+    },
+    "divider": {
+     "file": "Edited/tableColumnDivider.png",
+     "size": [
+      2,
+      18
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "selected"
+   ],
+   "crop": null,
+   "assembly": "w + c tiled + e per column, 2px divider between. 18px tall.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "table_header_labels",
+   "label": "Column title sprites (user edit)",
+   "kind": "label",
+   "parts": {
+    "Table.Column#": {
+     "file": "Edited/Table.Column#.png",
+     "size": [
+      19,
+      7
+     ]
+    },
+    "Table.ColumnSKILL ID": {
+     "file": "Edited/Table.ColumnSKILL ID.png",
+     "size": [
+      56,
+      7
+     ]
+    },
+    "Table.ColumnLEVEL": {
+     "file": "Edited/Table.ColumnLEVEL.png",
+     "size": [
+      43,
+      7
+     ]
+    },
+    "Table.ColumnACTION": {
+     "file": "Edited/Table.ColumnACTION.png",
+     "size": [
+      50,
+      7
+     ]
+    },
+    "Table.ColumnDISEASE ID": {
+     "file": "Edited/Table.ColumnDISEASE ID.png",
+     "size": [
+      72,
+      7
+     ]
+    },
+    "Table.ColumnSelected#": {
+     "file": "Edited/Table.ColumnSelected#.png",
+     "size": [
+      19,
+      7
+     ]
+    },
+    "Table.ColumnSelectedLEVEL": {
+     "file": "Edited/Table.ColumnSelectedLEVEL.png",
+     "size": [
+      43,
+      7
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "selected"
+   ],
+   "crop": null,
+   "assembly": "7px tall sprite on the header.",
+   "typical_position": "",
+   "notes": "LEVEL sprites read \"LELEL\" (typo in the art)."
+  },
+  {
+   "id": "section_title_labels",
+   "label": "Section title sprites (user edit)",
+   "kind": "label",
+   "parts": {
+    "MOB LIST": {
+     "file": "Edited/MOB LIST.png",
+     "size": [
+      56,
+      14
+     ]
+    },
+    "MOB PREVIEW": {
+     "file": "Edited/MOB PREVIEW.png",
+     "size": [
+      83,
+      14
+     ]
+    },
+    "SKILLS _ ATTACKS": {
+     "file": "Edited/SKILLS _ ATTACKS.png",
+     "size": [
+      98,
+      15
+     ]
+    },
+    "CONVERTION SETTINGS": {
+     "file": "Edited/CONVERTION SETTINGS.png",
+     "size": [
+      130,
+      14
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "White text for blue header bars.",
+   "typical_position": "",
+   "notes": "\"CONVERTION\" is misspelt."
+  },
+  {
+   "id": "tag_pink",
+   "label": "Pink label tag",
+   "kind": "label_tag",
+   "parts": {},
+   "states": [],
+   "crop": {
+    "file": "UIWindow.img/Stat.backgrnd.png",
+    "box": [
+     8,
+     32,
+     48,
+     16
+    ]
+   },
+   "assembly": "Text is baked. For a custom label: keep 3px left/right caps, tile a blank column (near the right end), draw your own text.",
+   "typical_position": "x=8 in a 175 window, row pitch 18, value cell from x=57",
+   "notes": "Baked only."
+  },
+  {
+   "id": "tag_green",
+   "label": "Green label tag",
+   "kind": "label_tag",
+   "parts": {},
+   "states": [],
+   "crop": {
+    "file": "UIWindow.img/Stat.backgrnd.png",
+    "box": [
+     8,
+     244,
+     48,
+     16
+    ]
+   },
+   "assembly": "Text is baked. For a custom label: keep 3px left/right caps, tile a blank column (near the right end), draw your own text.",
+   "typical_position": "same column as pink, ability stat rows",
+   "notes": "Baked only."
+  },
+  {
+   "id": "tag_blue",
+   "label": "Blue label tag",
+   "kind": "label_tag",
+   "parts": {},
+   "states": [],
+   "crop": {
+    "file": "UIWindow.img/Stat.backgrnd2.png",
+    "box": [
+     13,
+     7,
+     61,
+     16
+    ]
+   },
+   "assembly": "Text is baked. For a custom label: keep 3px left/right caps, tile a blank column (near the right end), draw your own text.",
+   "typical_position": "x=13, row pitch 18 (detail pane)",
+   "notes": "Baked only."
+  },
+  {
+   "id": "value_cell",
+   "label": "Beige value cell",
+   "kind": "box",
+   "parts": {},
+   "states": [],
+   "crop": {
+    "file": "UIWindow.img/Stat.backgrnd.png",
+    "box": [
+     57,
+     32,
+     110,
+     16
+    ]
+   },
+   "assembly": "Dithered: tile middle columns, 2px caps.",
+   "typical_position": "right of a label tag",
+   "notes": "Baked only. Check the crop for NAME-row text: none."
+  },
+  {
+   "id": "item_slot",
+   "label": "Item slot 32x32",
+   "kind": "slot",
+   "parts": {},
+   "states": [],
+   "crop": {
+    "file": "UIWindow.img/Item.backgrnd.png",
+    "box": [
+     8,
+     50,
+     32,
+     32
+    ]
+   },
+   "assembly": "Repeat on a grid: pitch 36 horizontal, 34 vertical (measured: columns x=8,44,80,116; rows y=50..220).",
+   "typical_position": "Item window grid starts at (8,50)",
+   "notes": "Baked only. MonsterBook.cardSlot is a separate slot sheet."
+  },
+  {
+   "id": "slot_overlays",
+   "label": "Slot overlays",
+   "kind": "icon",
+   "parts": {
+    "active": {
+     "file": "UIWindow.img/Item.activeIcon.png",
+     "size": [
+      36,
+      36
+     ]
+    },
+    "disabled": {
+     "file": "UIWindow.img/Item.disabled.png",
+     "size": [
+      32,
+      32
+     ]
+    },
+    "shadow": {
+     "file": "UIWindow.img/Item.shadow.png",
+     "size": [
+      26,
+      6
+     ]
+    },
+    "new": {
+     "file": "UIWindow.img/Item.New.inventory.0.png",
+     "size": [
+      36,
+      36
+     ]
+    },
+    "quality": {
+     "file": "UIWindow.img/Item.Quality.0.0.png",
+     "size": [
+      5,
+      5
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "Draw over a 32px slot; icon shadow 26x6 under the item.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "list_row",
+   "label": "List row (icon box + two lines)",
+   "kind": "list_row",
+   "parts": {
+    "normal": {
+     "file": "UIWindow.img/Skill.skill0.png",
+     "size": [
+      141,
+      35
+     ]
+    },
+    "highlight": {
+     "file": "UIWindow.img/Skill.skill1.png",
+     "size": [
+      141,
+      35
+     ]
+    },
+    "separator": {
+     "file": "UIWindow.img/Skill.line.png",
+     "size": [
+      141,
+      1
+     ]
+    }
+   },
+   "states": [
+    "skill0",
+    "skill1"
+   ],
+   "crop": null,
+   "assembly": "Stack rows, 1px line between. SkillEx.skill0/1 = 123 wide.",
+   "typical_position": "list area under tabs",
+   "notes": ""
+  },
+  {
+   "id": "select_highlight",
+   "label": "Selected-row highlight",
+   "kind": "highlight",
+   "parts": {
+    "select": {
+     "file": "UIWindow.img/Shop.select.png",
+     "size": [
+      162,
+      35
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "162x35 orange; draw under the row content.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "separators",
+   "label": "Separator lines",
+   "kind": "separator",
+   "parts": {
+    "short": {
+     "file": "UIWindow.img/Skill.line.png",
+     "size": [
+      141,
+      1
+     ]
+    },
+    "memo": {
+     "file": "UIWindow.img/Memo.line.png",
+     "size": [
+      260,
+      1
+     ]
+    },
+    "dialog": {
+     "file": "UIWindow.img/UtilDlgEx.line.png",
+     "size": [
+      332,
+      2
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "Single sprite, tile horizontally.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "input_blue",
+   "label": "Text input on blue dialog",
+   "kind": "input",
+   "parts": {},
+   "states": [],
+   "crop": {
+    "file": "Basic.img/Notice4.s.png",
+    "box": [
+     18,
+     4,
+     228,
+     17
+    ]
+   },
+   "assembly": "3-slice horizontally (2px caps), stretch middle.",
+   "typical_position": "Notice4 s strip, x=18",
+   "notes": "Baked only; also a fixed part of the notice_blue_input frame."
+  },
+  {
+   "id": "input_search",
+   "label": "Text input, grey border",
+   "kind": "input",
+   "parts": {},
+   "states": [],
+   "crop": {
+    "file": "UIWindow.img/itemSearch.backgrnd.png",
+    "box": [
+     15,
+     75,
+     157,
+     19
+    ]
+   },
+   "assembly": "3-slice, stretch middle.",
+   "typical_position": "",
+   "notes": "Baked only."
+  },
+  {
+   "id": "input_small",
+   "label": "Small number box",
+   "kind": "input",
+   "parts": {},
+   "states": [],
+   "crop": {
+    "file": "UIWindow.img/Stat.backgrnd.png",
+    "box": [
+     61,
+     214,
+     28,
+     16
+    ]
+   },
+   "assembly": "3-slice.",
+   "typical_position": "Ability Point box",
+   "notes": "Baked only."
+  },
+  {
+   "id": "meso_field",
+   "label": "Meso coin + amount field",
+   "kind": "input",
+   "parts": {
+    "coin_button": {
+     "file": "UIWindow.img/Item.BtCoin.normal.0.png",
+     "size": [
+      14,
+      14
+     ]
+    }
+   },
+   "states": [],
+   "crop": {
+    "file": "UIWindow.img/Item.backgrnd.png",
+    "box": [
+     8,
+     266,
+     131,
+     17
+    ]
+   },
+   "assembly": "coin box [8,266,16,17] and field [24,266,115,17] are baked in Item.backgrnd.",
+   "typical_position": "footer, bottom-left (y = H-23 on Item)",
+   "notes": ""
+  },
+  {
+   "id": "gauge_quest",
+   "label": "Progress gauge",
+   "kind": "gauge",
+   "parts": {
+    "frame": {
+     "file": "UIWindow.img/Quest.Gauge.frame.png",
+     "size": [
+      163,
+      14
+     ]
+    },
+    "fill": {
+     "file": "UIWindow.img/Quest.Gauge.gauge.png",
+     "size": [
+      1,
+      11
+     ]
+    },
+    "spot": {
+     "file": "UIWindow.img/Quest.Gauge.spot.png",
+     "size": [
+      1,
+      11
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "frame 163x14; repeat 1x11 fill from about x=14,y=2 (offset by eye), spot marks the end.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "gauge_keydown",
+   "label": "Charge bar",
+   "kind": "gauge",
+   "parts": {
+    "frame": {
+     "file": "Basic.img/KeyDownBar.graduation.png",
+     "size": [
+      72,
+      12
+     ]
+    },
+    "bar": {
+     "file": "Basic.img/KeyDownBar.bar.png",
+     "size": [
+      72,
+      12
+     ]
+    },
+    "fill": {
+     "file": "Basic.img/KeyDownBar.gauge.png",
+     "size": [
+      1,
+      8
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "72x12 frame with 1x8 fill.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "gauge_maker",
+   "label": "Wide gauge",
+   "kind": "gauge",
+   "parts": {
+    "bar": {
+     "file": "UIWindow.img/Maker.GaugeBar.bar.png",
+     "size": [
+      298,
+      13
+     ]
+    },
+    "fill": {
+     "file": "UIWindow.img/Maker.GaugeBar.gauge.png",
+     "size": [
+      1,
+      13
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "298x13 bar, 1px fill repeated.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "name_bar",
+   "label": "Coloured name plates",
+   "kind": "label_tag",
+   "parts": {
+    "0": {
+     "file": "UIWindow.img/Messenger.NameBar.0.png",
+     "size": [
+      89,
+      19
+     ]
+    },
+    "1": {
+     "file": "UIWindow.img/Messenger.NameBar.1.png",
+     "size": [
+      89,
+      19
+     ]
+    },
+    "2": {
+     "file": "UIWindow.img/Messenger.NameBar.2.png",
+     "size": [
+      89,
+      19
+     ]
+    },
+    "3": {
+     "file": "UIWindow.img/Messenger.NameBar.3.png",
+     "size": [
+      89,
+      19
+     ]
+    }
+   },
+   "states": [
+    "grey",
+    "blue",
+    "red",
+    "green"
+   ],
+   "crop": null,
+   "assembly": "89x19 under an avatar.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "quality_badges",
+   "label": "Rank medals",
+   "kind": "icon",
+   "parts": {
+    "S": {
+     "file": "Basic.img/PQuestRank.S.png",
+     "size": [
+      44,
+      50
+     ]
+    },
+    "A": {
+     "file": "Basic.img/PQuestRank.A.png",
+     "size": [
+      42,
+      42
+     ]
+    },
+    "B": {
+     "file": "Basic.img/PQuestRank.B.png",
+     "size": [
+      38,
+      38
+     ]
+    },
+    "C": {
+     "file": "Basic.img/PQuestRank.C.png",
+     "size": [
+      38,
+      38
+     ]
+    },
+    "D": {
+     "file": "Basic.img/PQuestRank.D.png",
+     "size": [
+      38,
+      38
+     ]
+    },
+    "F": {
+     "file": "Basic.img/PQuestRank.F.png",
+     "size": [
+      38,
+      38
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "Single sprites.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "toast_icons",
+   "label": "Toast icons",
+   "kind": "icon",
+   "parts": {
+    "0": {
+     "file": "UIWindow.img/FadeYesNo.icon0.png",
+     "size": [
+      18,
+      15
+     ]
+    },
+    "1": {
+     "file": "UIWindow.img/FadeYesNo.icon1.png",
+     "size": [
+      14,
+      14
+     ]
+    },
+    "2": {
+     "file": "UIWindow.img/FadeYesNo.icon2.png",
+     "size": [
+      15,
+      18
+     ]
+    },
+    "3": {
+     "file": "UIWindow.img/FadeYesNo.icon3.png",
+     "size": [
+      16,
+      16
+     ]
+    },
+    "4": {
+     "file": "UIWindow.img/FadeYesNo.icon4.png",
+     "size": [
+      17,
+      15
+     ]
+    },
+    "5": {
+     "file": "UIWindow.img/FadeYesNo.icon5.png",
+     "size": [
+      18,
+      18
+     ]
+    },
+    "6": {
+     "file": "UIWindow.img/FadeYesNo.icon6.png",
+     "size": [
+      8,
+      15
+     ]
+    },
+    "7": {
+     "file": "UIWindow.img/FadeYesNo.icon7.png",
+     "size": [
+      15,
+      12
+     ]
+    },
+    "8": {
+     "file": "UIWindow.img/FadeYesNo.icon8.png",
+     "size": [
+      21,
+      21
+     ]
+    },
+    "9": {
+     "file": "UIWindow.img/FadeYesNo.icon9.png",
+     "size": [
+      15,
+      18
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "Place at left of a toast_blue frame.",
+   "typical_position": "",
+   "notes": ""
+  },
+  {
+   "id": "tooltip_bubble",
+   "label": "Speech bubble tips",
+   "kind": "tooltip",
+   "parts": {
+    "tip0": {
+     "file": "UIWindow.img/Skill.tip0.png",
+     "size": [
+      193,
+      102
+     ]
+    },
+    "tip1": {
+     "file": "UIWindow.img/Skill.tip1.png",
+     "size": [
+      193,
+      102
+     ]
+    },
+    "tip2": {
+     "file": "UIWindow.img/Skill.tip2.png",
+     "size": [
+      193,
+      102
+     ]
+    }
+   },
+   "states": [],
+   "crop": null,
+   "assembly": "Baked text, fixed size.",
+   "typical_position": "",
+   "notes": "There is no item-tooltip background art; ToolTip.img content is digits and words only."
+  },
+  {
+   "id": "mate_send",
+   "label": "Send (MateMessage)",
+   "kind": "button",
+   "parts": {
+    "normal": {
+     "file": "UIWindow.img/MateMessage.BtSend.normal.0.png",
+     "size": [
+      41,
+      18
+     ]
+    },
+    "mouseOver": {
+     "file": "UIWindow.img/MateMessage.BtSend.mouseOver.0.png",
+     "size": [
+      41,
+      18
+     ]
+    },
+    "pressed": {
+     "file": "UIWindow.img/MateMessage.BtSend.pressed.0.png",
+     "size": [
+      41,
+      18
+     ]
+    },
+    "disabled": {
+     "file": "UIWindow.img/MateMessage.BtSend.disabled.0.png",
+     "size": [
+      41,
+      18
+     ]
+    }
+   },
+   "states": [
+    "normal",
+    "mouseOver",
+    "pressed",
+    "disabled"
+   ],
+   "crop": null,
+   "assembly": "One sprite per state, swap.",
+   "typical_position": "",
+   "notes": ""
+  }
+ ]
+}

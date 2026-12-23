@@ -1,0 +1,17 @@
+# personal: last settings, presets, exported buttons
+settings.json
+settings.bad.json
+settings.tmp
+output/
+projects/
+my-icons/
+
+__pycache__/
+dist/
+.claude/
+
+# old review sheet, not used by the app
+contact_sheet.png
+
+# Adobe font: keep it on this computer, not on GitHub
+fonts/MyriadPro-*
