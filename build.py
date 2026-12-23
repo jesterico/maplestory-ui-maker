@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 VERSION = re.search(r'^VERSION = "(.+)"', (ROOT / "app.py").read_text("utf-8"), re.M)[1]
 # Only what's listed here goes in. Never: settings, projects, my-icons, or the Adobe font.
-FILES = ["index.html", "buttons.html", "editor.js", "editor.css", *(f"{d}/**/*" for d in ("NineSlice", "parts", "controls", "icons", "library", "assets")), "fonts/MapleUI-*.ttf", "fonts/Tab-*.txt", "fonts/OpenSans.ttf"]
+FILES = ["index.html", "buttons.html", "editor.js", "merge.js", "editor.css", *(f"{d}/**/*" for d in ("NineSlice", "parts", "controls", "icons", "library", "assets")), "fonts/MapleUI-*.ttf", "fonts/Tab-*.txt", "fonts/OpenSans.ttf"]
 
 with tempfile.TemporaryDirectory() as tmp:
     tmp, data = Path(tmp), []

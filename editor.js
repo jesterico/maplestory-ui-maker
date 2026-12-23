@@ -129,9 +129,9 @@ function commit(tag) {
   relayout();
   const now = state();
   if (now === past[at]) return;
-  const merge = tag && tag === lastTag && Date.now() - lastTime < 800 && at > 0;
+  const more = tag && tag === lastTag && Date.now() - lastTime < 800 && at > 0;
   lastTag = tag; lastTime = Date.now();
-  past.length = merge ? at : at + 1;
+  past.length = more ? at : at + 1;
   past.push(now);
   if (past.length > 300) past.shift();
   at = past.length - 1;
@@ -145,27 +145,69 @@ function travel(step) {
   sel = new Set([...sel].filter(id => ids.has(id)));
   touched();
 }
-let dirty = false, saveTimer, saving = Promise.resolve(), stuck = false;
+/* Saving. The server only takes a save on top of the newest version (rev). If Claude or another tab saved in between, that is merged in first.
+   shared = the version of doc.rev, as text. */
+let dirty = false, saveTimer, saving = Promise.resolve(), shared = state();
 function touched() { dirty = true; $('saved').textContent = 'Saving...'; clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); refresh(); }
+/** Things on screen that hold on to layers: a newer version waits until these are done. */
+const occupied = () => drag || dragged || !$('pop').hidden || $('dlg').open || $('layers').querySelector('input');
 function save() {
   clearTimeout(saveTimer);
   return saving = saving.then(async () => {
-    if (!dirty || stuck) return;
-    dirty = false;
-    const used = {};
-    for (const { n } of walk()) if (n.type === 'image') for (const src of srcs(n)) used[src] = assets[src];
-    try {
-      const out = await post('/api/store', { name:doc.name, doc:{ rev:doc.rev, nodes:doc.nodes, guides:doc.guides, assets:used } });
-      if (out.conflict) { stuck = dirty = true; $('saved').textContent = 'Not saved'; return toast(`"${doc.name}" was changed in another tab. Reload this page to get that version.`); }
-      doc.rev = out.rev;
-      if (!projects.includes(doc.name)) projects.unshift(doc.name);
-      $('saved').textContent = dirty ? 'Saving...' : 'All changes saved';
-    } catch (e) { dirty = true; $('saved').textContent = 'Not saved'; toast(e.message); saveTimer = setTimeout(save, 5000); }
+    while (dirty) {
+      dirty = false;
+      const used = {}, mine = state();
+      for (const { n } of walk()) if (n.type === 'image') for (const src of srcs(n)) used[src] = assets[src];
+      try {
+        const out = await post('/api/store', { name:doc.name, doc:{ rev:doc.rev, nodes:doc.nodes, guides:doc.guides, assets:used } });
+        if (out.conflict) {
+          dirty = true;
+          const theirs = (await post('/api/open', { name:doc.name })).doc;
+          if (occupied()) { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); return; }
+          take(theirs);
+          continue;
+        }
+        doc.rev = out.rev; shared = mine;
+        if (!projects.includes(doc.name)) projects.unshift(doc.name);
+        $('saved').textContent = dirty ? 'Saving...' : 'All changes saved';
+        return;  // what changed meanwhile has its own timer
+      } catch (e) { dirty = true; $('saved').textContent = 'Not saved'; toast(e.message); saveTimer = setTimeout(save, 5000); return; }
+    }
   });
 }
-function load(name, data) {
-  doc = { name, rev:data.rev || 0, nodes:data.nodes || [], guides:data.guides || [] }; assets = { ...assets, ...data.assets };  // older ones stay, so images can be pasted between projects
-  for (const { n } of walk()) if (isPart(n)) {
+/** Go on from a newer version, with my unsaved changes on top. It counts as one undo step. */
+function take(theirs) {
+  if (theirs.rev === doc.rev) return;
+  const step = now => { if (now !== past[at]) { past.length = at + 1; past.push(now); if (past.length > 300) past.shift(); at = past.length - 1; } };
+  const to = [theirs.nodes, theirs.guides || []];
+  assets = { ...assets, ...theirs.assets };
+  complete(to[0]); step(state());
+  [doc.nodes, doc.guides] = merge(JSON.parse(shared), [doc.nodes, doc.guides], to);
+  doc.rev = theirs.rev; shared = JSON.stringify(to); guide = base = lastTag = null;
+  const ids = new Set([...walk()].map(w => w.n.id));
+  sel = new Set([...sel].filter(id => ids.has(id)));
+  step(state());
+  if (!projects.includes(doc.name)) projects.unshift(doc.name);
+  if (state() !== shared) touched(); else { clearTimeout(saveTimer); dirty = false; $('saved').textContent = 'All changes saved'; refresh(); }
+}
+/** Every second: did Claude change this project? Waits its turn behind a save, so the two never cross. */
+async function news() {
+  try {
+    const name = doc.name, { rev } = await post('/api/news', { name });
+    if (rev > doc.rev && name === doc.name && !occupied()) await (saving = saving.then(async () => {
+      if (rev <= doc.rev || name !== doc.name) return;
+      const theirs = (await post('/api/open', { name })).doc;
+      if (name !== doc.name || occupied()) return;
+      const first = !doc.nodes.length;
+      take(theirs); toast('Claude changed this project. Ctrl+Z takes it back.', true);
+      if (first) Promise.all([...walk()].map(w => art(w.n))).then(() => fit());
+    }).catch(() => {}));
+  } catch { /* the app is closed: saving says so */ }
+  setTimeout(news, 1000);
+}
+/** Fill in what projects from older versions lack. */
+function complete(nodes) {
+  for (const { n } of walk(nodes)) if (isPart(n)) {
     if (!partOf(n)) { toast(`The art "${n.style}" no longer exists, so "${n.text}" uses another one.`); n.style = (PARTS.find(p => p.kind === n.type) ?? CONTROLS[0]).name; }
     n.cfg = { ...partOf(n).defaults, ...n.cfg };
   } else if (n.type === 'group' && n.layout && !n.w) Object.assign(n, box(n.children), { layout:{ ...n.layout, pad:[0, 0, 0, 0], hug:[true, true] } });  // made before groups had a frame
@@ -174,7 +216,11 @@ function load(name, data) {
     if (!styleOf(n)) { toast(`The style ${n.style} no longer exists, so "${nameOf(n)}" uses ${STYLES[0].name}.`); n.style = STYLES[0].name; }
     n.cfg = { ...clone(styleOf(n).defaults), ...n.cfg };  // projects from older versions may lack newer settings
   }
-  past = [state()]; guide = null; at = 0; lastTag = null; sel.clear(); dirty = stuck = false; shown.clear();
+}
+function load(name, data) {
+  doc = { name, rev:data.rev || 0, nodes:data.nodes || [], guides:data.guides || [] }; assets = { ...assets, ...data.assets };  // older ones stay, so images can be pasted between projects
+  complete(doc.nodes);
+  past = [shared = state()]; guide = null; at = 0; lastTag = null; sel.clear(); dirty = false; shown.clear();
   $('project').value = name; $('saved').textContent = doc.rev ? 'All changes saved' : 'Saves automatically';
   Promise.all([...walk()].map(w => art(w.n))).then(() => fit());  // before refresh, which would start the same work unwaited
   refresh();
@@ -1654,5 +1700,5 @@ function offline() {
   chrome();
   let data = {}, name = projects[0];
   if (name) try { data = (await post('/api/open', { name })).doc; } catch (e) { toast(e.message); name = null; }
-  load(name || freshName(), data);
+  load(name || freshName(), data); news();
 })();

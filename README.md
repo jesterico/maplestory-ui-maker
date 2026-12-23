@@ -16,7 +16,31 @@ A free editor for **MapleStory (v83) windows, buttons and other UI**. Draw a win
 - **Export to PNG** with transparency, at the game's real size.
 - **Button maker** for making many buttons at once.
 
-Everything runs on your own computer. Nothing is uploaded.
+Everything runs on your own computer. Nothing is uploaded, unless you connect Claude (below).
+
+## Work on it with Claude (optional)
+
+Claude can make and change windows in the project you have open: "make a shop window with 3 tabs", "add the Guild window", "look at it and tell me what's crooked". You see it happen, and Ctrl+Z takes it back. It can export new windows, but never overwrites files.
+
+This is off until you set it up. Once connected, the text and pictures of the layers Claude looks at are sent to Anthropic, the company behind Claude. It works in Claude Desktop and Claude Code, not on the claude.ai website or phone.
+
+**Claude Desktop:** open Settings > Developer > Edit Config, and add this with the place where you unpacked UI Maker (write every `\` twice). If the file already has `mcpServers`, only add the `ui-maker` part to it. Then restart Claude.
+
+```json
+{
+  "mcpServers": {
+    "ui-maker": { "command": "C:\\path\\to\\UI Maker\\UI Maker.exe", "args": ["--connector"] }
+  }
+}
+```
+
+**Claude Code:**
+
+```
+claude mcp add --scope user ui-maker -- "C:\path\to\UI Maker\UI Maker.exe" --connector
+```
+
+Start UI Maker as usual before you ask Claude something. From the source, the command is `python app.py --connector`.
 
 ## Good to know
 
@@ -36,7 +60,7 @@ python -m pip install Pillow
 python app.py
 ```
 
-`python test_app.py` and `python test_render.py` run the checks. `python build.py` makes the download (needs `pyinstaller`).
+`python test_app.py`, `python test_render.py`, `python test_connector.py` and `node test_merge.js` run the checks. `python build.py` makes the download (needs `pyinstaller`).
 
 ## Credits
 

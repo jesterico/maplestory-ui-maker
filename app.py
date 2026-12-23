@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,17 +17,20 @@ from pathlib import Path
 
 from PIL import Image
 
+import connector
 import controls
 import render as r
 
-VERSION = "1.1"
+VERSION = "1.2"
 PORT = 8747
 OUT = r.HOME / "output"
 SETTINGS = r.HOME / "settings.json"
 PROJECTS = r.HOME / "projects"
 LIBRARY = r.ROOT / "library"  # windows of the game: library.json says what lies where, the pictures are copies
 PAGES = {"/": ("index.html", "text/html"), "/buttons": ("buttons.html", "text/html"),
-         "/editor.js": ("editor.js", "text/javascript"), "/editor.css": ("editor.css", "text/css"), "/mushroom.png": ("assets/mushroom.png", "image/png"), "/favicon.ico": ("assets/favicon.ico", "image/x-icon"), "/favicon.png": ("assets/favicon.png", "image/png")}
+         "/editor.js": ("editor.js", "text/javascript"), "/merge.js": ("merge.js", "text/javascript"), "/editor.css": ("editor.css", "text/css"), "/mushroom.png": ("assets/mushroom.png", "image/png"), "/favicon.ico": ("assets/favicon.ico", "image/x-icon"), "/favicon.png": ("assets/favicon.png", "image/png")}
+NEWS = {}  # {project in lower case: the version Claude saved last}, for the page that has it open
+OPEN = {}  # {project: when a page that has it open last asked for news}
 LOCK = threading.Lock()  # one request at a time: font objects and settings.json are shared
 FLAGS = {  # [level, note]; "bad" = visible junk in the art, "note" = worth knowing
     "cyan_06": ["bad", "Leftover icon/text pixels in all 4 states, plus speckle. cyan_02 looks like a clean equivalent."],
@@ -545,7 +549,17 @@ def api_store(body):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc, ensure_ascii=False), "utf-8")
     os.replace(tmp, path)
+    if body.get("news") is True:
+        NEWS[path.stem.lower()] = doc["rev"]
     return {"rev": doc["rev"]}
+
+
+def api_news(body):
+    """The page asks every second whether Claude changed the project it shows."""
+    name = project_path(body.get("name")).stem
+    OPEN.pop(name, None)  # to the end: the last one is the newest
+    OPEN[name] = time.monotonic()
+    return {"rev": NEWS.get(name.lower(), 0)}
 
 
 def api_rename(body):
@@ -554,12 +568,16 @@ def api_rename(body):
         raise Bad(f'There is already a project named "{new.stem}".')
     if old.exists():
         old.rename(new)
+        for name in (old.stem, new.stem):
+            NEWS.pop(name.lower(), None)
+            OPEN.pop(name, None)
     return {}
 
 
 def api_init():
     return {
-        "app": "button-maker", "projects": project_names(), "states": r.STATES, "icons": r.icon_names(), "saved": load_settings(),
+        "app": "button-maker", "projects": project_names(), "open": [n for n, t in reversed(OPEN.items()) if time.monotonic() - t < 70],  # browsers let a page in the background ask only once a minute
+        "states": r.STATES, "icons": r.icon_names(), "saved": load_settings(),
         "styles": [{**{k: s[k] for k in ("name", "color", "size", "source")},
                     "flag": FLAGS.get(n), "min": [s["size"][0] - s["center"]["width"], s["size"][1] - s["center"]["height"]],
                     "defaults": r.default_settings(n)} for n, s in r.STYLES.items()],
@@ -664,7 +682,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local():
             return
         api = {"/api/render": api_render, "/api/draw": api_draw, "/api/export": api_export, "/api/export-windows": api_export_windows, "/api/png": api_png, "/api/library": api_library, "/api/folder": api_folder, "/api/save": api_save,
-               "/api/open": api_open, "/api/store": api_store, "/api/rename": api_rename, "/api/icon": api_icon, "/api/icon-remove": api_icon_remove}.get(self.path)
+               "/api/open": api_open, "/api/store": api_store, "/api/news": api_news, "/api/rename": api_rename, "/api/icon": api_icon, "/api/icon-remove": api_icon_remove}.get(self.path)
         size = int(self.headers.get("Content-Length") or 0)
         # Requiring JSON makes browsers block cross-site posts.
         if not api or size > (100_000_000 if self.path == "/api/store" else 2_000_000) or self.headers.get_content_type() != "application/json":
@@ -708,6 +726,8 @@ def main():
         return pick(sys.argv[2])
     if "--port" in sys.argv:
         PORT = int(sys.argv[sys.argv.index("--port") + 1])
+    if "--connector" in sys.argv:  # started by Claude, next to the app itself
+        return connector.serve(PORT, VERSION)
     show = "--no-browser" not in sys.argv
     (r.HOME / "fonts").mkdir(parents=True, exist_ok=True)
     url = f"http://127.0.0.1:{PORT}/"
@@ -732,6 +752,6 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
-        if not getattr(sys, "frozen", False) or "--pick" in sys.argv:
+        if not getattr(sys, "frozen", False) or "--pick" in sys.argv or "--connector" in sys.argv:
             raise
         input(f"UI Maker could not start: {e}\nPress Enter to close this window.")  # it would be gone before anyone can read it

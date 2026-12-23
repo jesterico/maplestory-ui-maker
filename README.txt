@@ -42,9 +42,17 @@ Adobe that can't be included. If you own it, save it as:
 and start the app again. The bars then use it.
 
 
+WORK ON IT WITH CLAUDE (OPTIONAL)
+Claude Desktop and Claude Code can make and change windows in the project
+you have open. You see it happen, and Ctrl+Z takes it back. This is off
+until you set it up. How: https://github.com/jesterico/maplestory-ui-maker
+
+
 PRIVACY
-Everything runs on your own computer. Nothing is sent anywhere, and other
-computers can't open the app.
+Everything runs on your own computer, and other computers can't open the
+app. Nothing is sent anywhere, unless you connect Claude yourself: then the
+text and pictures of the layers it looks at are sent to Anthropic, the
+company behind Claude.
 
 
 CREDITS
