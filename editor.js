@@ -78,10 +78,10 @@ async function post(url, body) {
 let toastTimer;
 function toast(msg, good) { $('toast').textContent = msg; $('toast').className = good ? 'good' : ''; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 6000); }
 /** checks: { key: label } = boxes to tick; then the answer is the list of ticked keys. False = canceled. */
-function ask(msg, yes, checks = {}) {
+function ask(msg, yes, checks = {}, radios = {}, chosen) {
   const d = $('dlg');
   d.querySelector('p').textContent = msg; d.querySelector('.main').textContent = yes;
-  $('checks').replaceChildren(...Object.entries(checks).map(([value, label]) => el('label', {}, el('input', { type:'checkbox', value }), label)));
+  $('checks').replaceChildren(...Object.entries(radios).map(([value, label]) => el('label', {}, el('input', { type:'radio', name:'pick', value, checked:value === chosen }), label)), ...Object.entries(checks).map(([value, label]) => el('label', {}, el('input', { type:'checkbox', value }), label)));
   d.returnValue = ''; d.showModal();
   return new Promise(ok => d.onclose = () => ok(d.returnValue === 'yes' && [...$('checks').querySelectorAll(':checked')].map(i => i.value)));
 }
@@ -1278,19 +1278,22 @@ async function exportWindows(which) {
     const apart = new Set([...walk()].filter(w => !w.hidden && w.n.type === 'control' && [w.n, ...w.up].some(u => list.includes(u)) && ![w.n, ...w.up].some(u => u.out)).map(w => partOf(w.n).kind.split(',')[0]));
     if ([...walk()].some(w => !w.hidden && w.n.states && w.n.game?.startsWith('Basic.img/') && w.up.some(u => list.includes(u)) && ![w.n, ...w.up].some(u => u.out))) apart.add('buttons');
     const basic = Object.fromEntries(Object.entries({ scrollbar:'Scrollbar pictures', tabs:'Tab sprites (the titles are always exported)', buttons:'The game\'s small buttons (close, OK, cancel...)' }).filter(([k]) => apart.has(k)));
-    const also = Object.keys(basic).length ? await ask('Every v83 Basic.img already has these, so they are left out. Tick what you want exported as well.', 'Export', basic) : [];
-    if (!also) return;
+    const got = await ask('What do you want to export?' + (Object.keys(basic).length ? ' Every v83 Basic.img already has the parts with a tick box, so they are left out unless you tick them.' : ''), 'Export', basic,
+      { png:'PNG pictures, a folder per window', img:'One .img file for v83 (GMS encryption), to import with HaRepacker' }, localStorage.exportAs === 'img' ? 'img' : 'png');
+    if (!got) return;
+    const also = got.filter(v => v in basic), format = got.includes('img') ? 'img' : 'png';
+    localStorage.exportAs = format;
     const { folder } = await post('/api/folder', { start:localStorage.exportFolder });
     if (!folder) return;
     localStorage.exportFolder = folder;
-    const req = { name:doc.name, folder, also, ids:list.map(n => n.id), names:Object.fromEntries([...walk()].map(w => [w.n.id, nameOf(w.n)])) };
+    const req = { name:doc.name, folder, also, format, ids:list.map(n => n.id), names:Object.fromEntries([...walk()].map(w => [w.n.id, nameOf(w.n)])) };
     let out = await post('/api/export-windows', req);
     if (out.exists) {
       if (!await ask(`Already in ${folder}: ${out.exists.join(', ')}. Overwrite?`, 'Overwrite')) return;
       out = await post('/api/export-windows', { ...req, overwrite:true });
     }
     const loose = which ? 0 : doc.nodes.filter(n => !n.children && !n.hidden).length;
-    toast([`Exported ${out.exported.join(', ')} to ${out.folder}`, ...out.notes, ...(loose ? [`Not exported: ${loose} layer${loose > 1 ? 's' : ''} outside any window.`] : [])].join('\n'), !out.notes.length);
+    toast([`Exported ${out.exported.join(', ')} to ${out.folder}`, ...(format === 'img' ? ['Import it into UIWindow.img with HaRepacker. It holds only what you exported, so don\'t put it in place of a file of the game.', 'The .json beside it says where everything goes.'] : []), ...out.notes, ...(loose ? [`Not exported: ${loose} layer${loose > 1 ? 's' : ''} outside any window.`] : [])].join('\n'), !out.notes.length);
   } catch (e) { toast(e.message); } finally { exporting = false; }
 }
 

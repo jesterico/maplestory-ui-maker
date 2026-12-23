@@ -24,6 +24,19 @@ FIRST STEPS
 - To make many buttons at once: menu, Button maker.
 
 
+EXPORTING A .IMG FILE
+Export asks whether you want PNG pictures or one .img file for v83 (GMS
+encryption). The .img is laid out like the game's own UIWindow.img: a folder
+per window with backgrnd, a folder per button (normal, mouseOver, pressed,
+disabled) and the titles of tabs. To give a picture its own place instead of
+painting it into backgrnd, select it and set "Export as" to "Its own image".
+- It holds only your windows. Open the game's UIWindow.img in HaRepacker and
+  import or copy them into it. Never replace the game's file with yours, and
+  keep a backup.
+- The .json file beside it says where everything goes. In v83 the client's
+  code decides where buttons lie, not the .img.
+
+
 WHERE YOUR WORK IS
 In the folder "UI Maker" in your user folder (C:\Users\<your name>\UI Maker).
 Projects are saved there by themselves. To back them up, copy that folder.

@@ -19,9 +19,10 @@ from PIL import Image
 
 import connector
 import controls
+import img
 import render as r
 
-VERSION = "1.2"
+VERSION = "1.3"
 PORT = 8747
 OUT = r.HOME / "output"
 SETTINGS = r.HOME / "settings.json"
@@ -374,7 +375,7 @@ def export_unit(unit, assets, names, also=()):
             if kind == "control":
                 pics, what = node["files"], controls.CONTROLS[node["style"]]["kind"].split(",")[0]
                 kind = "button" if what == "title button" else what
-                more = {} if kind in ("button", "dropdown") else {"value": node.get("value", 0)}
+                more = {"style": node["style"], **({} if kind in ("button", "dropdown") else {"value": node.get("value", 0)})}
                 if what == "scrollbar":
                     more["parts"] = {k: dict(zip("xywh", v)) for k, v in controls.bar_places(node["style"], right - x, bottom - y, node.get("value", 0)).items()}
                 if what in IN_BASIC:
@@ -391,6 +392,8 @@ def export_unit(unit, assets, names, also=()):
                 more["game"] = node["game"]  # where the game keeps it
                 if node.get("states") and node["game"].startswith("Basic.img/") and "buttons" not in also:
                     pics = {}
+            if pad[0] or pad[1]:
+                more["origin"] = pad[:2]  # where the button itself starts in its picture
             out = {s: f"{name}/{s}.png" for s in pics}
             files.update({out[s]: png(im) for s, im in pics.items()})
             layout["items"].append({"name": name, "type": kind, **place, **more, **({"files": out} if out else {})})
@@ -400,6 +403,54 @@ def export_unit(unit, assets, names, also=()):
             layout["items"].append({"name": name, "type": "image", **place, "file": f"{name}.png"})
     files["layout.json"] = json.dumps(layout, ensure_ascii=False, indent=1).encode()
     return files, notes
+
+
+ORIGINS = {  # of the game's own pictures. All others are at 0, 0
+    "UIWindow.img/Trunk/BtSort": (35, 9), "UIWindow.img/Item/BtGather": (6, 6), "UIWindow.img/Item/BtFull": (6, 6), "UIWindow.img/UserList/Friend/BtMessage": (24, 9),
+    **{f"UIWindow.img/UserList/{b}": (0, 2) for b in ("Guild/GuildInfo/BtChat", "Guild/GuildInfo/BtWhisper", "GuildUnion/BtChat", "GuildUnion/BtWhisper")},
+    **{f"UIWindow.img/UserList/{b}": (23, 9) for b in ("Guild/GuildInfo/BtInfo", "Guild/GuildInfo/BtGuildBBS", "GuildUnion/BtInfo")},
+    "Slider.left": (0, -2), "Slider.mid": (0, -2), "Slider.right": (0, -2)}
+
+
+def img_tree(files):
+    """An exported window the way UIWindow.img has them -> (its tree, where everything goes): backgrnd, BtOK/normal/0, Tab/enabled/0, and single pictures.
+    A picture's origin is the point of it that lands on the place the client gives it: what sticks out lies before it."""
+    layout, tree, done = json.loads(files["layout.json"]), {}, set()
+
+    def put(path, im, origin=(0, 0)):
+        *folders, name = path.split("/")
+        at = tree
+        for f in folders:
+            at = at.setdefault(f, {}) if isinstance(at, dict) else at
+        if not isinstance(at, dict) or name in at:
+            raise Bad(f'Two layers both need the name "{path}" in the .img. Rename one of them.')
+        at[name] = im, origin
+
+    def picture(file):
+        return Image.open(io.BytesIO(files[file]))
+
+    if back := layout["background"]:
+        put(back["file"][:-4], picture(back["file"]), (-back["x"], -back["y"]))
+        layout["background"] = {"node": back["file"][:-4], "x": 0, "y": 0, "w": back["w"], "h": back["h"]}
+    for item in layout["items"]:
+        name, origin, theirs, file = item["name"], item.pop("origin", None) or ORIGINS.get(item.get("game"), (0, 0)), item.pop("files", None), item.pop("file", None)
+        item["x"], item["y"] = item["x"] + origin[0], item["y"] + origin[1]
+        if theirs or file:
+            item["node"] = node = item["style"] if "style" in item and item["type"] != "button" else name  # pieces are the same for every checkbox
+            if node in done:  # the game uses one picture in several places
+                theirs = file = None
+            done.add(node)
+        if file:
+            put(name, picture(file))
+        elif "style" in item and theirs:  # the pieces the client builds this control from, under the game's own names
+            for p in sorted((r.ROOT / "controls").glob(item["style"] + ".*.png")):
+                put(f"{node}/{p.stem.split('.', 1)[1].replace('.', '/')}", controls.piece(p.stem), ORIGINS.get(p.stem, (0, 0)))
+        for state, file in (theirs or {}).items() if "style" not in item else ():
+            put(f"{name}/{state}/0", picture(file), origin)
+        for title in item.get("titles", ()):
+            for file in title.pop("files").values():
+                put(file[:-4].replace(".", "/"), picture(file))
+    return tree, layout
 
 
 def by_id(nodes):
@@ -467,14 +518,17 @@ def library_png(name):
 
 
 def api_export_windows(body):
-    """Export windows of a saved project: one folder each, with backgrnd.png, a folder per button and layout.json."""
+    """Export windows of a saved project: one folder each, with backgrnd.png, a folder per button and layout.json.
+    Or with format "img", all in one .img file, and a .json beside it that says where everything goes."""
     doc, ids, names, out = api_open(body)["doc"], body.get("ids"), body.get("names"), Path(str(body.get("folder") or OUT))
     also = body.get("also", [])
     if not isinstance(ids, list) or not isinstance(names, dict) or not isinstance(also, list) or not all(k in IN_BASIC for k in also):
         raise Bad("Incomplete request.")
+    if body.get("format", "png") not in ("png", "img"):
+        raise Bad("Unknown format.")
     if not out.is_absolute() or (body.get("folder") and not out.is_dir()):
         raise Bad(f"The folder {out} does not exist.")
-    notes, folders, files = [], [], {}
+    notes, folders, files, trees, places = [], [], {}, {}, {}
     try:
         found = by_id(doc["nodes"])
         used = set()
@@ -482,13 +536,21 @@ def api_export_windows(body):
             made, said = export_unit(found[i], doc.get("assets", {}), names, also)
             if made:
                 folders.append(file_name(names.get(i, "Window"), used))
-                files.update({out / folders[-1] / f: data for f, data in made.items()})
+                if body.get("format") == "img":
+                    trees[folders[-1]], places[folders[-1]] = img_tree(made)
+                else:
+                    files.update({out / folders[-1] / f: data for f, data in made.items()})
             notes += said
     except (KeyError, TypeError, AttributeError) as e:
         raise Bad(f"This project has a layer that could not be exported: {e}") from e
+    if trees:
+        name = folders[0] if len(folders) == 1 else file_name(body["name"], set())
+        files, folders = {out / f"{name}.img": img.write(trees), out / f"{name}.json": json.dumps(places, ensure_ascii=False, indent=1).encode()}, [f"{name}.img"]
+        exists = [p.name for p in files if p.exists()]
+    else:
+        exists = [f for f in folders if any(p.exists() for p in files if p.is_relative_to(out / f))]
     if not files:
         raise Bad("Nothing to export.")
-    exists = [f for f in folders if any(p.exists() for p in files if p.is_relative_to(out / f))]
     if exists and body.get("overwrite") is not True:
         return {"exists": exists}
     for path, data in files.items():

@@ -99,6 +99,10 @@ with tempfile.TemporaryDirectory() as tmp:  # whole windows
         for f in t["files"].values():
             with Image.open(shop / f) as im:
                 assert im.size == (t["w"], t["h"]) and t["x"] >= tabs["x"] and t["x"] + t["w"] <= tabs["x"] + tabs["w"]
+    one = {**ask, "folder": plain["folder"], "format": "img"}
+    assert app.api_export_windows(one)["exported"] == ["w.img"] and app.api_export_windows(one) == {"exists": ["w.img", "w.json"]} and rejects(app.api_export_windows, {**one, "format": "exe"})
+    spots = json.loads((Path(plain["folder"]) / "w.json").read_text("utf-8"))["MY_SHOP"]["items"]
+    assert [(i.get("node"), i["type"]) for i in spots[:4]] == [("BtOK", "button"), ("btok_2", "button"), ("a_b", "image"), ("backgrnd_2", "button")]
     ask["also"] = ["tabs", "scrollbar"]
     done = app.api_export_windows(ask)
     assert done["exported"] == ["MY_SHOP", "nul_"] and len(done["notes"]) == 1 and '"Cover" lies on top of "BtOK"' in done["notes"][0]
@@ -242,6 +246,17 @@ with tempfile.TemporaryDirectory() as tmp:  # windows of the game
                     with Image.open(io.BytesIO(data)) as a, Image.open(io.BytesIO(base64.b64decode(pics[found[0]["states"][m[2]]].split(",")[1]))) as b:
                         assert a.tobytes() == b.convert("RGBA").tobytes(), f
         assert app.library_png(w["name"])[:4] == b"\x89PNG"
+    got = app.api_library({"name": "Guild"})  # as a .img: the game's own tree, places and origins
+    tree, places = app.img_tree(app.export_unit(got["node"], got["assets"], {k["id"]: k.get("name", "x") for k in got["node"]["children"]}, ("scrollbar",))[0])
+    info = tree["Guild"]["GuildInfo"]
+    assert {"normal", "mouseOver", "pressed", "disabled"} == set(info["BtInvite"]) and info["BtInfo"]["normal"]["0"][1] == (23, 9) and isinstance(info["guildinfo0"], tuple) and isinstance(tree["backgrnd2"], tuple)
+    assert {"prev0", "thumb0", "base"} <= set(tree["VScr4"]["enabled"]) and len(tree["Tab"]["enabled"]) == 5
+    assert [(i["x"], i["y"]) for i in places["items"] if i.get("node") == "Guild/GuildInfo/BtInfo"] == [(238 + 23, 363 + 9)]
+    pic = Image.new("RGBA", (2, 1), (1, 2, 3, 4))
+    made = app.img.write({"Shop": {"backgrnd": (pic, (200, -1))}, "\u05d7": {}})
+    assert made[:2] == b"\x73\xf8"
+    plain = lambda raw: "".join(chr(c ^ app.img.KEY[i] ^ (0xAA + i)) for i, c in enumerate(raw))
+    assert plain(made[2:10]) == "Property" and made[10:13] == b"\0\0\2" and plain(made[15:19]) == "Shop"
     names = lambda name, also=(): (lambda n: app.export_unit(n["node"], n["assets"], {k["id"]: k.get("name", "x") for k in n["node"]["children"]}, also)[0])(app.api_library({"name": name}))
     assert "Friend/BtAddFriend/normal.png" in names("Buddy") and "BtExit/pressed.png" in names("Shop") and not any("BtClose" in f for f in names("Buddy"))
     assert "BtClose/normal.png" in names("Buddy", ("buttons",)) and sum("BtApUp" in f for f in names("Stat")) == 4  # one button in six places: exported once

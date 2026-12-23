@@ -13,7 +13,7 @@ A free editor for **MapleStory (v83) windows, buttons and other UI**. Draw a win
 - **86 button styles** in all four states: normal, mouse over, pressed and disabled.
 - **Tabs, scrollbars, checkboxes, boxes and header bars** that resize without distorting.
 - **Pixel fonts made for this look**, and your own images as icons.
-- **Export to PNG** with transparency, at the game's real size.
+- **Export to PNG** with transparency, at the game's real size, or to a **v83 `.img` file** (GMS encryption) laid out like the game's own `UIWindow.img`.
 - **Button maker** for making many buttons at once.
 
 Everything runs on your own computer. Nothing is uploaded, unless you connect Claude (below).
