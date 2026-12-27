@@ -22,7 +22,7 @@ import controls
 import img
 import render as r
 
-VERSION = "1.3"
+VERSION = "1.4"
 PORT = 8747
 OUT = r.HOME / "output"
 SETTINGS = r.HOME / "settings.json"
