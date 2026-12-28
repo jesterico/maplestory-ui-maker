@@ -21,7 +21,7 @@ Everything runs on your own computer. Nothing is uploaded, unless you connect Cl
 
 ## Work on it with Claude (optional)
 
-Claude can make and change windows in the project you have open: "make a shop window with 3 tabs", "add the Guild window", "look at it and tell me what's crooked". You see it happen, and Ctrl+Z takes it back. It can export new windows, but never overwrites files.
+Claude can make and change windows in the project you have open: "make a shop window with 3 tabs", "add the Guild window", "draw a small mushroom in the corner", "look at it and tell me what's crooked". You see it happen, and Ctrl+Z takes it back. It can export new windows, but never overwrites files.
 
 This is off until you set it up. Once connected, the text and pictures of the layers Claude looks at are sent to Anthropic, the company behind Claude. It works in Claude Desktop and Claude Code, not on the claude.ai website or phone.
 

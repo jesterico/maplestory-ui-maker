@@ -22,7 +22,7 @@ import controls
 import img
 import render as r
 
-VERSION = "1.5"
+VERSION = "1.6"
 PORT = 8747
 OUT = r.HOME / "output"
 SETTINGS = r.HOME / "settings.json"
@@ -337,6 +337,7 @@ def export_unit(unit, assets, names, also=()):
         return n["rect"] if n["type"] == "window" else around([m["rect"] for m in layers])
 
     frame = bounds(unit, [n for p in pieces for n in p[2]])
+    unit["at"] = frame[:2]  # for api_png
 
     def merge(layers, rect):
         """Layers as one picture -> (picture, place in the window). Grows past rect where something sticks out."""
@@ -472,7 +473,8 @@ def api_png(body):
         raise Bad(f"This layer could not be exported: {e}") from e
     if len(files) < 2:
         raise Bad("Nothing to export: everything in it is hidden.")
-    return {"image": "data:image/png;base64," + base64.b64encode(only_png(files)).decode()}
+    place = json.loads(files["layout.json"])["background"]
+    return {"image": "data:image/png;base64," + base64.b64encode(only_png(files)).decode(), "x": unit["at"][0] + place["x"], "y": unit["at"][1] + place["y"]}
 
 
 @functools.lru_cache

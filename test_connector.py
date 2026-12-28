@@ -94,6 +94,26 @@ with tempfile.TemporaryDirectory() as tmp:
     picture, said = use("look", project="Shop", layer=win["id"])
     assert picture["type"] == "image" and "300 x 200" in said["text"]
 
+    # Drawing: a new layer, going on with it, erasing, and reading back
+    art = {"rows": ["ab", ".a"], "colors": {"a": "#ff0000", "b": "#00ff0080"}}
+    pen = use("draw_pixels", project="Shop", parent=win["id"], x=200, y=100, **art)["layers"][0]
+    assert pen["drawing"] and pen["name"] == "Drawing 1" and [pen[k] for k in "xywh"] == [200, 100, 2, 2]
+    assert use("read_pixels", project="Shop", layer=pen["id"]) == {"x": 200, "y": 100, **art}
+    kept = lambda: json.loads((app.PROJECTS / "Shop.json").read_text("utf-8"))["assets"]
+    before = len(kept())
+    more = use("draw_pixels", project="Shop", layer=pen["id"], x=197, y=99, rows=["c", "", "....-"], colors={"c": "#0000FF"})["layers"][0]
+    assert [more[k] for k in "xywh"] == [197, 99, 5, 2] and len(kept()) == before
+    assert use("read_pixels", project="Shop", layer=pen["id"])["rows"] == ["a....", "...bc"]
+    assert use("draw_pixels", project="Shop", layer=pen["id"], x=197, y=99, rows=["-"])["layers"][0]["x"] == 200  # cut to what is left
+    assert use("read_pixels", project="Shop", layer=win["id"], x=200, y=100, w=1, h=1)["colors"] == {"a": "#ff0000"}  # as it looks in its window
+    assert use("draw_pixels", project="Shop", x=-900, y=0, **art)["layers"][0]["name"] == "Drawing 2"
+    was = (app.PROJECTS / "Shop.json").read_bytes()
+    for why, bad in (("not a drawing", {"layer": win["id"]}), ("no layer", {"layer": "nope"}), ('no "z"', {"rows": ["z"]}), ("one character", {"colors": {"ab": "#ff0000"}}), ("#rrggbb", {"colors": {"a": "red", "b": "#000000"}}), ("nothing to draw", {"rows": ["-."]}),
+                     ("Hide it", {"layer": pen["id"], "rows": ["--", "--"]}), ("at most 2000", {"layer": pen["id"], "x": 90000}), ("at most 2000", {"layer": pen["id"], "x": 2500}), ("rows must", {"rows": []}), ("whole number", {"x": 1.5})):
+        said = refused("draw_pixels", project="Shop", **{"x": 200, "y": 100, **art, **bad})
+        assert why in said, (why, said)
+    assert "too much" in refused("read_pixels", project="Shop", layer=win["id"]) and (app.PROJECTS / "Shop.json").read_bytes() == was
+
     # Exporting never overwrites
     assert use("export_windows", project="Shop", layers=[win["id"]])["exported"] == ["Mine"]
     mine = app.OUT / "Mine/backgrnd.png"
@@ -111,7 +131,7 @@ with tempfile.TemporaryDirectory() as tmp:
     out = [json.loads(line) for line in done.stdout.splitlines()]
     by = {m["id"]: m for m in out if m["id"]}
     assert len(out) == 10 and not done.returncode and not done.stderr, (len(out), done.stderr)
-    assert by[1]["result"]["protocolVersion"] == "2025-06-18" and len(by[2]["result"]["tools"]) == 7 and "resultType" not in by[2]["result"]
+    assert by[1]["result"]["protocolVersion"] == "2025-06-18" and len(by[2]["result"]["tools"]) == 9 and "resultType" not in by[2]["result"]
     assert by[3]["result"]["supportedVersions"] == [c.MODERN] and by[4]["result"]["resultType"] == "complete" and by[4]["result"]["cacheScope"] == "private"
     assert not by[5]["result"]["isError"] and [by[i]["error"]["code"] for i in (6, 7, 8)] == [-32602, -32601, -32022]
     server.shutdown()

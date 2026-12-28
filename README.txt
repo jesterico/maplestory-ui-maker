@@ -58,9 +58,9 @@ and start the app again. The bars then use it.
 
 
 WORK ON IT WITH CLAUDE (OPTIONAL)
-Claude Desktop and Claude Code can make and change windows in the project
-you have open. You see it happen, and Ctrl+Z takes it back. This is off
-until you set it up. How: https://github.com/jesterico/maplestory-ui-maker
+Claude Desktop and Claude Code can make, change and draw on windows in
+the project you have open. You see it happen, and Ctrl+Z takes it back. This
+is off until you set it up. How: https://github.com/jesterico/maplestory-ui-maker
 
 
 PRIVACY
