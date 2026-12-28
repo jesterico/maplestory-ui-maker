@@ -8,6 +8,7 @@
    as wide as their captions.
    pin [h, v] says what a layer keeps its distance to when the window or frame it lies on changes size: 0 = left/top, 1 = right/bottom,
    2 = both (it stretches), 3 = the center. See pinOf.
+   A drawing made with the pencil is an image with drawing:true. Every line gives it a new picture, so undo finds the old one.
    out ('bg' or 'own') overrides how something is exported, see export_pieces in app.py. */
 const URL_APP = 'http://127.0.0.1:8747/';
 const GRID_FROM = 8;  // pixel grid shows from 800%
@@ -30,6 +31,9 @@ const ICONS = {
   dirh: '<rect x="2" y="2" width="4.500" height="6" rx=".7"/><rect x="9.500" y="2" width="4.500" height="6" rx=".7"/><path d="M2.500 12h11M11.500 10l2 2-2 2"/>',
   dirgrid: '<rect x="2" y="2" width="4.500" height="4.500" rx=".7"/><rect x="9.500" y="2" width="4.500" height="4.500" rx=".7"/><rect x="2" y="9.500" width="4.500" height="4.500" rx=".7"/><rect x="9.500" y="9.500" width="4.500" height="4.500" rx=".7"/>',
   image: '<rect x="2" y="2.500" width="12" height="11" rx="1"/><circle cx="5.500" cy="6" r="1"/><path d="M2.500 12l3.500-3 2 1.500L11 7l3 3"/>',
+  pencil: '<path d="M2.500 13.500l.800-3.300 7.700-7.700 2.500 2.500-7.700 7.700zM9.300 4.200l2.500 2.500"/>',
+  eraser: '<path d="M6 13.500L2.500 10 9 3.500 13.500 8 8 13.500zM5.500 7l4.500 4.500M6 13.500h7.500"/>',
+  picker: '<path d="M8.500 5.500l2 2-5.700 5.700-2.300.300.300-2.300zM7.500 4.500l4 4M9.500 6.500l1.300-1.300M10 5l2-2a1.200 1.200 0 011.500 1.500l-2 2"/>',
   control: '<rect x="1.500" y="2.500" width="13" height="4.500" rx="1"/><path d="M9.500 4l1.200 1.300L12 4"/><rect x="1.500" y="9.500" width="4.500" height="4.500" rx=".7"/><path d="M2.700 11.700l1 1 1.600-1.900M8.500 11.800h6"/>',
   library: '<path d="M2 13.500v-11h3v11zM5 13.500v-9h3v9z"/><path d="M9 4.200l2.600-.800 2.900 9.500-2.600.800z"/>',
   tri: '<path d="M3 5.500h10L8 11.500z" fill="currentColor"/>',
@@ -298,6 +302,13 @@ function drawnSize(n, pic) {
   return own ? [Math.round(pic.naturalWidth * w / own.naturalWidth), Math.round(pic.naturalHeight * h / own.naturalHeight)] : [w, h];
 }
 
+/** What n looks like now and where: [picture, x, y, w, h], with what sticks out of it. */
+function artOf(n) {
+  if (drag?.ink && drag.n === n) { const { c, x, y } = drag.ink; return [c, x, y, c.width, c.height]; }
+  const got = shown.get(n.id), pic = n.type === 'image' ? images.get(n.states?.[n.state] ?? n.src) : got?.pics[n.state || 'normal'], [w, h] = drawnSize(n, pic), pad = got?.pad || 0, [l, t, r, b] = pad.length ? pad : [pad, pad, pad, pad];
+  return pic && [pic, n.x - l, n.y - t, w + l + r, h + t + b];
+}
+
 /* ---- canvas ---- */
 const cv = $('canvas'), cx = cv.getContext('2d');
 const dpr = () => devicePixelRatio || 1;
@@ -311,12 +322,13 @@ function paint() {
   cx.fillStyle = '#1e2026'; cx.fillRect(0, 0, W, H);
   cx.imageSmoothingEnabled = scale < 1; cx.imageSmoothingQuality = 'high';
   nameTags();
+  const put = a => a && cx.drawImage(a[0], sx(a[1]), sy(a[2]), sx(a[1] + a[3]) - sx(a[1]), sy(a[2] + a[4]) - sy(a[2]));
   for (const { n, hidden } of walk()) {
     if (n.children) drawTag(tags.find(t => t.fixed && t.n === n));
     if (hidden || n.type === 'group') continue;
-    const got = shown.get(n.id), pic = n.type === 'image' ? images.get(n.states?.[n.state] ?? n.src) : got?.pics[n.state || 'normal'], [w, h] = drawnSize(n, pic), pad = got?.pad || 0, [l, t, r, b] = pad.length ? pad : [pad, pad, pad, pad];
-    if (pic) cx.drawImage(pic, sx(n.x - l), sy(n.y - t), sx(n.x + w + r) - sx(n.x - l), sy(n.y + h + b) - sy(n.y - t));
+    put(artOf(n));
   }
+  if (drag?.isNew) put(artOf(drag.n));  // not in the list before its first line is done
   tags.filter(t => !t.fixed).forEach(drawTag);
   if (showGrid && scale >= GRID_FROM) {
     cx.fillStyle = 'rgba(140,146,160,.28)';
@@ -326,8 +338,8 @@ function paint() {
   const frame = (b, color, t = line) => { cx.strokeStyle = color; cx.lineWidth = t; cx.strokeRect(sx(b.x) - t / 2, sy(b.y) - t / 2, sx(b.x + b.w) - sx(b.x) + t, sy(b.y + b.h) - sy(b.y) + t); };
   const nodes = picked();
   if (hover && !sel.has(hover)) { const f = find(hover), b = f && box([f.n]); if (b) frame(b, '#4aa3ff', line); }
-  for (const n of nodes) { const b = box([n]); if (b) frame(b, '#4aa3ff', nodes.length > 1 ? line : line * 2); }
-  const all = box(nodes);
+  for (const n of nodes) { const b = box([n]); if (b) frame(b, '#4aa3ff', nodes.length > 1 || PENS.includes(tool) ? line : line * 2); }
+  const pens = PENS.includes(tool), all = pens ? null : box(nodes);  // no handles and sizes in the way of the pencil
   if (all) {
     if (nodes.length > 1) frame(all, '#4aa3ff', line);
     for (const h of handles()) { const s = 7 * dpr(); cx.fillStyle = '#fff'; cx.fillRect(h.px - s / 2, h.py - s / 2, s, s); cx.strokeStyle = '#4aa3ff'; cx.lineWidth = line; cx.strokeRect(h.px - s / 2, h.py - s / 2, s, s); }
@@ -347,6 +359,15 @@ function paint() {
     cx.fillStyle = '#ff5ca8'; cx.fillRect(tx, ty, tw, H2); cx.fillStyle = '#3d0620'; cx.fillText(g.px, tx + 4 * dpr(), ty + H2 / 2 + dpr());
   }
   if (marquee) { cx.fillStyle = 'rgba(74,163,255,.15)'; cx.fillRect(sx(marquee.x), sy(marquee.y), marquee.w * scale, marquee.h * scale); frame(marquee, '#4aa3ff', line); }
+  if (pens && spot) {
+    const got = picking() && colorAt(spot), d = dpr();
+    if (!picking()) { const o = (pen.size - 1) >> 1, b = { x:spot.x - o, y:spot.y - o, w:pen.size, h:pen.size }; frame({ x:b.x, y:b.y, w:b.w, h:b.h }, '#fff', line); }
+    else if (got) {  // the color under the mouse, next to it
+      const x = sx(spot.x + 1) + 12 * d, y = sy(spot.y + 1) + 12 * d;
+      cx.fillStyle = '#0f1013'; cx.fillRect(x, y, 82 * d, 24 * d); cx.fillStyle = got; cx.fillRect(x + 4 * d, y + 4 * d, 16 * d, 16 * d);
+      cx.fillStyle = '#e8e9ed'; cx.font = `${11 * d}px "Segoe UI",sans-serif`; cx.textBaseline = 'middle'; cx.fillText(got, x + 26 * d, y + 13 * d);
+    }
+  }
   if (showRulers) {
     for (const g of doc.guides) {
       const at = (g.axis === 'x' ? sx : sy)(g.at), on = g === guide && !sel.size;
@@ -528,6 +549,88 @@ function autoLayout() {  // Shift+A
   setLayout(p, p.layout ? null : 'auto'); commit(); refresh();
 }
 
+/* ---- drawing ---- */
+const PENS = ['pencil', 'eraser', 'picker'], MOST = 2000;  // a drawing is no larger than any other picture
+const pen = { color:'#000000', size:1, ...JSON.parse(localStorage.pen ?? '{}') };
+let spot = null;  // the pixel under the mouse, while one of these tools is on
+const pixel = p => ({ x:Math.floor(p.x), y:Math.floor(p.y) });
+const picking = () => tool === 'picker' || (tool === 'pencil' && alt && !drag);
+/** A canvas that can stand in for a loaded picture. */
+const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width:w, height:h, naturalWidth:w, naturalHeight:h });
+const probe = sheet(1, 1).getContext('2d', { willReadFrequently:true });
+/** The color of the art at a pixel, whatever the zoom, without the grid and frames. Null where there is nothing. */
+function colorAt({ x, y }) {
+  probe.clearRect(0, 0, 1, 1); probe.imageSmoothingEnabled = false;
+  for (const { n, hidden } of walk()) { const a = !hidden && n.type !== 'group' && artOf(n); if (a) probe.drawImage(a[0], a[1] - x, a[2] - y, a[3], a[4]); }
+  const [r, g, b, solid] = probe.getImageData(0, 0, 1, 1).data;
+  return solid ? '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('') : null;
+}
+function setPen(change) { Object.assign(pen, change); localStorage.pen = JSON.stringify(pen); penBar(); draw(); }
+const drawingNow = () => { const n = picked(); return n.length === 1 && n[0].drawing ? n[0] : null; };
+/** The pencil goes on in the selected drawing. Without one, or on another window, it starts a new layer there. */
+function startDrawing(p) {
+  const at = pixel(p), erase = tool === 'eraser', open = [...walk()].filter(w => !w.hidden && !w.locked);
+  if (picking()) { const color = colorAt(at); if (color) { setPen({ color }); setTool('pencil'); } return; }
+  const home = open.findLast(w => (w.n.type === 'window' || (w.n.game && w.n.children)) && hits(p, box([w.n])))?.n;
+  let n = drawingNow();
+  if (n && !open.some(w => w.n === n)) return toast(`"${nameOf(n)}" is hidden or locked.`);
+  if (erase) n ??= open.findLast(w => w.n.drawing && hits(p, box([w.n])))?.n;
+  else if (n && home && !find(n.id).up.includes(home)) n = null;
+  if (erase && !n) return toast('The eraser works on drawings. Select one in the layers list.');
+  if (n && !images.has(n.src)) return;  // still loading
+  const isNew = !n, ink = { c:sheet(n?.w ?? 1, n?.h ?? 1), x:n?.x ?? at.x, y:n?.y ?? at.y, erase };
+  if (isNew) {
+    const names = new Set([...walk()].map(w => nameOf(w.n))); let i = 1; while (names.has(`Drawing ${i}`)) i++;
+    n = { id:newId(), type:'image', drawing:true, name:`Drawing ${i}`, x:at.x, y:at.y, w:1, h:1 };
+    if (home?.layout) n.free = true;  // auto layout doesn't move it
+  } else { const g = ink.c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(images.get(n.src), 0, 0, n.w, n.h); }
+  ink.used = [ink.x, ink.y, ink.x + ink.c.width, ink.y + ink.c.height];
+  sel = new Set([n.id]);
+  drag = { mode:'draw', n, ink, isNew, home, at }; dab(ink, at); refresh();
+}
+function dab(ink, at) {
+  const s = pen.size, o = (s - 1) >> 1, x = at.x - o, y = at.y - o;
+  if (ink.erase) return ink.c.getContext('2d').clearRect(x - ink.x, y - ink.y, s, s);
+  const u = ink.used, now = [Math.min(u[0], x), Math.min(u[1], y), Math.max(u[2], x + s), Math.max(u[3], y + s)];
+  if (now[2] - now[0] > MOST || now[3] - now[1] > MOST) return;
+  ink.used = now;
+  if (x < ink.x || y < ink.y || x + s > ink.x + ink.c.width || y + s > ink.y + ink.c.height) {  // more paper, with some to spare
+    const l = Math.min(ink.x, x - 64), t = Math.min(ink.y, y - 64), c = sheet(Math.max(ink.x + ink.c.width, x + s + 64) - l, Math.max(ink.y + ink.c.height, y + s + 64) - t);
+    c.getContext('2d').drawImage(ink.c, ink.x - l, ink.y - t); Object.assign(ink, { c, x:l, y:t });
+  }
+  const g = ink.c.getContext('2d'); g.fillStyle = pen.color; g.fillRect(x - ink.x, y - ink.y, s, s);
+}
+/** Every pixel from a to b, so a fast mouse leaves no gaps. */
+function linePixels(a, b) {
+  const n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+  return Array.from({ length:n }, (_, i) => ({ x:Math.round(a.x + (b.x - a.x) * (i + 1) / n), y:Math.round(a.y + (b.y - a.y) * (i + 1) / n) }));
+}
+/** The line is done: cut off the empty paper and keep it as the layer's new picture. */
+function endDrawing({ n, ink, isNew, home }) {
+  const { c } = ink, rows = new Uint32Array(c.getContext('2d').getImageData(0, 0, c.width, c.height).data.buffer);
+  let l = c.width, t = c.height, r = 0, b = 0;
+  rows.forEach((v, i) => { if (v) { const x = i % c.width, y = (i - x) / c.width; if (x < l) l = x; if (x >= r) r = x + 1; if (y < t) t = y; b = y + 1; } });
+  if (!r) {  // all of it erased
+    const { list } = find(n.id); list.splice(list.indexOf(n), 1); prune(); sel.clear();
+  } else {
+    const cut = sheet(r - l, b - t), src = crypto.randomUUID(); cut.getContext('2d').drawImage(c, -l, -t);
+    const data = cut.toDataURL(), to = { x:ink.x + l, y:ink.y + t, w:r - l, h:b - t };
+    if (data === assets[n.src] && Object.keys(to).every(k => n[k] === to[k])) return;  // nothing changed
+    assets[src] = data; images.set(src, cut); Object.assign(n, to, { src });
+    if (isNew) { (home?.children ?? doc.nodes).push(n); if (home) shut.delete(home.id); }
+  }
+  commit();
+}
+/** Color, size and which layer is drawn on, above the tools. */
+function penBar() {
+  const bar = $('pen'), n = drawingNow();
+  bar.hidden = !PENS.includes(tool);
+  bar.querySelector('[type=color]').value = pen.color;
+  for (const [label, v] of [['Color code', pen.color], ['Pencil size', pen.size]]) { const i = bar.querySelector(`[aria-label="${label}"]`); if (document.activeElement !== i) i.value = v; }
+  bar.querySelector('.on').textContent = tool === 'picker' ? 'Click a color on the canvas' : n ? `On: ${nameOf(n)}` : tool === 'eraser' ? 'Click a drawing' : 'Starts a new layer';
+  bar.querySelector('button').hidden = tool !== 'pencil'; bar.querySelector('button').disabled = !n;
+}
+
 /* ---- pointer ---- */
 const hits = (p, b, m = 0) => b && p.x >= b.x - m && p.y >= b.y - m && p.x < b.x + b.w + m && p.y < b.y + b.h + m;
 let tags = [];  // the names on the canvas, in its pixels; y = the bottom
@@ -651,6 +754,7 @@ cv.onpointerdown = e => {
   cv.setPointerCapture(e.pointerId);
   const p = toWorld(e);
   if (e.button === 1 || space || tool === 'hand') { e.preventDefault(); drag = { mode:'pan', x:e.clientX, y:e.clientY, pan:{ ...pan } }; return cursor(); }
+  if (PENS.includes(tool)) return e.button ? undefined : startDrawing(p);
   if (MAKE[tool]) return place(tool, p, e);
   const h = handleAt(e);
   if (h) { const n = editable()[0]; drag = { mode:'resize', h, n, b:box([n]), p }; return; }
@@ -665,6 +769,7 @@ cv.onpointerdown = e => {
 };
 cv.onpointermove = e => {
   const p = toWorld(e), r = cv.getBoundingClientRect(); alt = e.altKey;
+  spot = PENS.includes(tool) && !onRuler(e) ? pixel(p) : null; if (spot) draw();
   if (showRulers) { mouse = { x:(e.clientX - r.left) * dpr(), y:(e.clientY - r.top) * dpr() }; draw(); }
   if (!drag) {
     const g = guideAt(e);
@@ -678,6 +783,11 @@ cv.onpointermove = e => {
     return;
   }
   if (drag.mode === 'pan') { pan = { x:Math.round(drag.pan.x + (e.clientX - drag.x) * dpr()), y:Math.round(drag.pan.y + (e.clientY - drag.y) * dpr()) }; return draw(); }
+  if (drag.mode === 'draw') {
+    const all = e.getCoalescedEvents?.() ?? [];
+    for (const q of all.length ? all : [e]) { const to = pixel(toWorld(q)); for (const at of linePixels(drag.at, to)) dab(drag.ink, at); drag.at = to; }
+    return draw();
+  }
   if (drag.mode === 'guide') {
     const { g } = drag, x = g.axis === 'x';
     if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 3) return;
@@ -747,8 +857,8 @@ cv.onpointermove = e => {
   }
 };
 for (const t of ['keydown', 'keyup']) addEventListener(t, e => {
-  if (e.key !== 'Alt' || drag || !hover) return;
-  e.preventDefault(); alt = t === 'keydown'; cursor();  // no jump to the browser's menu
+  if (e.key !== 'Alt' || drag || !(hover || spot)) return;
+  e.preventDefault(); alt = t === 'keydown'; cursor(); draw();  // no jump to the browser's menu
 });
 for (const t of ['keydown', 'keyup']) addEventListener(t, e => {  // pressing or letting go of a key counts right away, without moving the mouse
   if (drag?.mode !== 'resize' || !/^(Alt|Shift|Control)$/.test(e.key)) return;
@@ -757,6 +867,7 @@ for (const t of ['keydown', 'keyup']) addEventListener(t, e => {  // pressing or
 });
 cv.onpointerup = cv.onpointercancel = () => {
   const d = drag; drag = null; marquee = null; marks = [];
+  if (d?.mode === 'draw') endDrawing(d);
   if (d?.out) removeGuide(d.g);
   else if (d?.mode === 'guide') commit();
   if (d?.mode === 'move' && d.from) adopt(picked());
@@ -769,12 +880,13 @@ cv.ondblclick = e => {
   const n = tool === 'select' && !onRuler(e) && !guideAt(e) && pick(toWorld(e), true);
   if (!n) return;
   sel = new Set([n.id]); refresh();
+  if (n.drawing) return setTool('pencil');
   const row = tagAt(toWorld(e)) === n && $('layers').querySelector(`[data-id="${n.id}"] .lname`);
   if (row) return rename(row, n);  // on its name
   if ('text' in n) edit();
 };
 function edit() { const t = $('props').querySelector('[data-first]'); t?.focus(); t?.select(); }
-cv.onpointerleave = () => { if (!drag) { hover = mouse = null; draw(); } };
+cv.onpointerleave = () => { if (!drag) { hover = mouse = spot = null; draw(); } };
 let wheelSum = 0;
 cv.addEventListener('wheel', e => {
   e.preventDefault();
@@ -792,7 +904,7 @@ cv.addEventListener('wheel', e => {
 const COPYING = (arrow => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" stroke-width="1.2" stroke-linejoin="round">${arrow(9, 5, '#fff', '#000')}${arrow(2, 2, '#000', '#fff')}</svg>`)}") 2 2, copy`)(
   (x, y, fill, line) => `<path transform="translate(${x} ${y})" d="M0 0v16l4.200-4 2.600 6 2.800-1.200-2.600-5.800h5.800z" fill="${fill}" stroke="${line}"/>`);
 function cursor(h) {
-  cv.style.cursor = drag?.mode === 'pan' ? 'grabbing' : space || tool === 'hand' ? 'grab' : MAKE[tool] ? 'crosshair'
+  cv.style.cursor = drag?.mode === 'pan' ? 'grabbing' : space || tool === 'hand' ? 'grab' : MAKE[tool] || PENS.includes(tool) ? 'crosshair'
     : h ? (h.hx && h.hy ? (h.hx === h.hy ? 'nwse-resize' : 'nesw-resize') : h.hx ? 'ew-resize' : 'ns-resize')
     : (drag ? drag.mode === 'move' && drag.alt : alt && hover) ? COPYING : 'default';  // Alt+drag makes a copy
 }
@@ -987,7 +1099,7 @@ function nudge(dx, dy) {
   }
   commit('nudge');
 }
-function setTool(t) { tool = t; hover = null; for (const b of $('tools').querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === t); cursor(); draw(); }
+function setTool(t) { tool = t; hover = spot = null; penBar(); for (const b of $('tools').querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === t); cursor(); draw(); }
 
 /* ---- keyboard ---- */
 const typing = () => { const a = document.activeElement; return (/^(INPUT|SELECT|TEXTAREA)$/.test(a?.tagName) && !/^(checkbox|color|file)$/.test(a.type)) || $('dlg').open; };
@@ -1006,7 +1118,7 @@ function step(up) {
 function toggle(key) { const nodes = picked(), on = nodes.some(n => !n[key]); for (const n of nodes) if (on) n[key] = true; else delete n[key]; commit(); refresh(); }
 const SHORTCUTS = [['Undo', 'Ctrl+Z'], ['Redo', 'Ctrl+Shift+Z or Ctrl+Y'], ['Select all', 'Ctrl+A'], ['Rename', 'Double-click a name'], ['Select contents, parent', 'Enter, Shift+Enter'], ['Copy, cut, paste', 'Ctrl+C, X, V'], ['Paste into a group', 'Select it, then Ctrl+V'], ['Paste to replace', 'Ctrl+Shift+R or Ctrl+Shift+Alt+V'], ['Duplicate', 'Ctrl+D or Alt+drag'], ['Repeat the last copy', 'Ctrl+D again'], ['Delete', 'Delete'],
   ['Group', 'Ctrl+G'], ['Ungroup', 'Ctrl+Shift+G'], ['Auto layout', 'Shift+A'], ['Align left, center, right', 'Alt+A, H, D'], ['Align top, middle, bottom', 'Alt+W, V, S'], ['Number fields, by 1 or 10', 'Up/Down, Shift+Up/Down'], ['Forward, backward', 'Ctrl+] and Ctrl+['], ['To front, to back', '] and ['], ['Hide or show', 'Ctrl+Shift+H'], ['Lock or unlock', 'Ctrl+Shift+L'],
-  ['Resize', 'Drag an edge or a corner'], ['Resize from both sides', 'Alt while resizing'], ['Move 1 or 10 pixels', 'Arrows, Shift+arrows'], ['Zoom', 'Ctrl+wheel, Ctrl++ and Ctrl+-'], ['100%', 'Ctrl+0'], ['Fit everything, selection', 'Shift+1, Shift+2'], ['Rulers and guides', 'Shift+R'], ['Smart guides', 'Ctrl+U'], ['Drag without snapping', 'Ctrl while dragging'], ['New guide', 'Drag out of a ruler'], ['Remove a guide', 'Drag it back, or Delete'], ['Export', 'Ctrl+Shift+E'], ['Save now', 'Ctrl+S']];
+  ['Pencil, eraser, color picker', 'P, E, I'], ['Pick a color while drawing', 'Alt+click'], ['Add an image', 'Ctrl+I'], ['Resize', 'Drag an edge or a corner'], ['Resize from both sides', 'Alt while resizing'], ['Move 1 or 10 pixels', 'Arrows, Shift+arrows'], ['Zoom', 'Ctrl+wheel, Ctrl++ and Ctrl+-'], ['100%', 'Ctrl+0'], ['Fit everything, selection', 'Shift+1, Shift+2'], ['Rulers and guides', 'Shift+R'], ['Smart guides', 'Ctrl+U'], ['Drag without snapping', 'Ctrl while dragging'], ['New guide', 'Drag out of a ruler'], ['Remove a guide', 'Drag it back, or Delete'], ['Export', 'Ctrl+Shift+E'], ['Save now', 'Ctrl+S']];
 addEventListener('keydown', e => {
   const k = /^Key[A-Z]$/.test(e.code) && !/^[a-z]$/i.test(e.key) ? e.code[3].toLowerCase() : e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;  // by key position when typing Hebrew
   if (mod && k === 's') { e.preventDefault(); return save(); }
@@ -1023,11 +1135,11 @@ addEventListener('keydown', e => {
   if (e.code === 'Space') { if (document.activeElement === cv || document.activeElement === document.body) { e.preventDefault(); space = true; cursor(); } return; }
   const arrows = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] }[e.key];
   const run = arrows && !mod ? () => nudge(arrows[0] * (e.shiftKey ? 10 : 1), arrows[1] * (e.shiftKey ? 10 : 1))
-    : mod ? { z:() => travel(e.shiftKey ? 1 : -1), y:() => travel(1), d:() => duplicate(), u:toggleSmart, g:() => e.shiftKey ? ungroup() : group(),
+    : mod ? { z:() => travel(e.shiftKey ? 1 : -1), y:() => travel(1), d:() => duplicate(), u:toggleSmart, i:!e.shiftKey && (() => $('file').click()), g:() => e.shiftKey ? ungroup() : group(),
         a:selectAll, h:e.shiftKey && (() => toggle('hidden')), l:e.shiftKey && (() => toggle('locked')), e:e.shiftKey && (() => exportWindows()), c:copy, x:() => { copy(); remove(); },
         '=':() => zoomStep(1), '+':() => zoomStep(1), '-':() => zoomStep(-1), 0:() => zoomTo(1), ']':() => reorder(1), '[':() => reorder(-1) }[k]
     : e.shiftKey && k === 'r' ? toggleRulers : e.shiftKey && k === 'a' ? autoLayout : e.shiftKey && e.code === 'Digit1' ? () => fit() : e.shiftKey && e.code === 'Digit2' ? () => fit(picked(), 32)
-    : { c:() => controlMenu(), l:() => libraryMenu(), v:() => setTool('select'), h:() => setTool('hand'), b:() => setTool('button'), w:() => setTool('window'), t:() => setTool('text'), r:() => setTool('box'), i:() => $('file').click(), delete:remove, backspace:remove, ']':() => reorder(1, true), '[':() => reorder(-1, true),
+    : { c:() => controlMenu(), l:() => libraryMenu(), v:() => setTool('select'), h:() => setTool('hand'), b:() => setTool('button'), w:() => setTool('window'), t:() => setTool('text'), r:() => setTool('box'), i:() => setTool('picker'), p:() => setTool('pencil'), e:() => setTool('eraser'), delete:remove, backspace:remove, ']':() => reorder(1, true), '[':() => reorder(-1, true),
         enter:(field === cv || field === document.body) && (() => step(e.shiftKey)),  // on a focused button, Enter presses it
         escape:() => { if (tool !== 'select') setTool('select'); else { sel.clear(); guide = null; refresh(); } } }[k];
   if (run && !drag) { e.preventDefault(); run(); }
@@ -1107,7 +1219,7 @@ function drawLayers() {
       const name = el('span', { className:'lname', textContent:nameOf(n) });
       const flag = (key, on, offIcon, title) => { const b = iconButton(n[key] ? on : offIcon, title, e => { e.stopPropagation(); n[key] = !n[key]; if (!n[key]) delete n[key]; commit(); refresh(); }, 14); b.classList.toggle('on', !!n[key]); return b; };
       const count = n.children?.length && shut.has(n.id) ? [el('span', { className:'count', textContent:n.children.length })] : [];
-      row.append(icon(n.type === 'group' ? 'folder' : n.states ? 'button' : n.type, 14), name, ...count, el('span', { className:'flags' }, flag('locked', 'lock', 'unlock', n.locked ? 'Unlock' : 'Lock'), flag('hidden', 'eyeoff', 'eye', n.hidden ? 'Show' : 'Hide')));
+      row.append(icon(n.type === 'group' ? 'folder' : n.states ? 'button' : n.drawing ? 'pencil' : n.type, 14), name, ...count, el('span', { className:'flags' }, flag('locked', 'lock', 'unlock', n.locked ? 'Unlock' : 'Lock'), flag('hidden', 'eyeoff', 'eye', n.hidden ? 'Show' : 'Hide')));
       row.onclick = e => {
         if (e.shiftKey && sel.size) { const ids = rows.map(r => r.dataset.id), a = ids.indexOf([...sel].at(-1)), b = ids.indexOf(n.id); for (const id of ids.slice(Math.min(a, b), Math.max(a, b) + 1)) sel.add(id); }
         else if (e.ctrlKey || e.metaKey) sel.has(n.id) ? sel.delete(n.id) : sel.add(n.id);
@@ -1659,7 +1771,7 @@ async function addGameWindow(name) {
 /* ---- start ---- */
 function refresh() {
   for (const { n } of walk()) art(n);
-  drawLayers(); drawProps(); draw();
+  drawLayers(); drawProps(); penBar(); draw();
   $('hint').hidden = doc.nodes.length > 0;
   $('undo').disabled = at === 0; $('redo').disabled = at === past.length - 1;
 }
@@ -1669,7 +1781,11 @@ function chrome() {
     ...(projects.length ? projects.map(p => menuItem(p, () => p !== doc.name && openProject(p))) : [el('div', { className:'dim', style:'padding:6px 10px', textContent:'No saved projects yet' })])]) : closePop();
   $('project').onblur = e => renameProject(e.target.value);
   const t = (name, title, key) => { const b = iconButton(name, `${title} (${key})`, () => name === 'image' ? $('file').click() : name === 'control' ? controlMenu() : name === 'library' ? libraryMenu() : setTool(name), 20); b.dataset.tool = name; return b; };
-  $('tools').append(t('select', 'Select', 'V'), t('hand', 'Move the canvas', 'H, or hold Space'), el('hr'), t('window', 'Window', 'W'), t('button', 'Button', 'B'), t('text', 'Text', 'T'), t('box', 'Box', 'R'), t('control', 'Tabs, scrollbars, checkboxes...', 'C'), t('image', 'Image', 'I'), el('hr'), t('library', 'Game windows', 'L'));
+  $('tools').append(t('select', 'Select', 'V'), t('hand', 'Move the canvas', 'H, or hold Space'), el('hr'), t('window', 'Window', 'W'), t('button', 'Button', 'B'), t('text', 'Text', 'T'), t('box', 'Box', 'R'), t('control', 'Tabs, scrollbars, checkboxes...', 'C'), t('image', 'Image', 'Ctrl+I'), el('hr'), t('pencil', 'Pencil', 'P'), t('eraser', 'Eraser', 'E'), t('picker', 'Color picker', 'I, or Alt+click with the pencil'), el('hr'), t('library', 'Game windows', 'L'));
+  const code = el('input', { ariaLabel:'Color code', maxLength:7, spellcheck:false, oninput:() => { const m = /^#?([0-9a-f]{6})$/i.exec(code.value.trim()); if (m) setPen({ color:'#' + m[1].toLowerCase() }); }, onblur:() => code.value = pen.color });
+  const wide = el('input', { type:'number', ariaLabel:'Pencil size', min:1, max:32, oninput:() => { if (wide.value && wide.validity.valid) setPen({ size:+wide.value }); }, onblur:() => wide.value = pen.size });
+  $('pen').append(el('input', { type:'color', ariaLabel:'Pencil color', title:'Color', oninput:e => setPen({ color:e.target.value }) }), code, el('label', {}, 'Size', wide), el('span', { className:'on dim' }),
+    el('button', { textContent:'New layer', title:'The next line starts a new drawing layer', onclick:() => { sel.clear(); refresh(); cv.focus(); } }));
   const undo = iconButton('undo', 'Undo (Ctrl+Z)', () => travel(-1)), redo = iconButton('redo', 'Redo (Ctrl+Shift+Z)', () => travel(1)); undo.id = 'undo'; redo.id = 'redo';
   const grid = iconButton('grid', 'Pixel grid (from 800% zoom)', () => { showGrid = !showGrid; grid.setAttribute('aria-pressed', showGrid); draw(); }); grid.setAttribute('aria-pressed', true);
   const ruler = iconButton('ruler', 'Rulers and guides (Shift+R)\nDrag out of a ruler to make a guide', toggleRulers); ruler.id = 'rulers'; ruler.setAttribute('aria-pressed', showRulers);

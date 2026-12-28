@@ -19,6 +19,8 @@ FIRST STEPS
 - Window tool (W): drag on the canvas to draw a window.
 - The books button at the bottom right of the toolbar opens windows from
   the game, ready to edit.
+- Pencil (P): draw pixels on a layer of their own. Eraser: E. Color picker:
+  I, or Alt+click while drawing.
 - Export (top right) saves your windows as PNG files.
 - All shortcuts: menu (top left), Keyboard shortcuts.
 - To make many buttons at once: menu, Button maker.

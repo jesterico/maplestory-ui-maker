@@ -43,6 +43,7 @@ input[type=color] { padding:1px; width:34px; height:26px; }
 #tools { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); display:flex; gap:4px; padding:5px; background:var(--panel); border:1px solid var(--line); border-radius:9px; box-shadow:0 4px 16px #0006; }
 #tools button { padding:7px; background:none; border-color:transparent; } #tools button:hover { background:#424756; } #tools [aria-pressed=true] { background:var(--hot); color:#231800; }
 #tools hr { width:1px; margin:4px 2px; border:0; background:var(--line); }
+#pen { position:absolute; left:50%; bottom:66px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:5px 8px; white-space:nowrap; background:var(--panel); border:1px solid var(--line); border-radius:9px; box-shadow:0 4px 16px #0006; } #pen label { display:flex; align-items:center; gap:5px; } #pen [type=number] { width:52px; } #pen [aria-label="Color code"] { width:74px; }
 #toast { position:absolute; top:12px; left:50%; transform:translateX(-50%); max-width:90%; padding:8px 14px; background:#5a2a2a; border:1px solid #a55; border-radius:6px; white-space:pre-line; } #toast.good { background:#234a33; border-color:#4c9a6b; }
 
 #view { justify-content:flex-end; } #zoom { min-width:62px; text-align:center; }
